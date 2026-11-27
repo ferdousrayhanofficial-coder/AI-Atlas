@@ -1,0 +1,763 @@
+ওয়েবসাইটের নাম: AI ATLAS
+পূর্ণ নাম: AI Atlas — The World of Artificial Intelligence
+বাংলা পরিচিতি: কৃত্রিম বুদ্ধিমত্তার পুরো জগতের একটি ইন্টার‌্যাকটিভ জ্ঞান-মানচিত্র।
+
+এখানে মানুষ শুধু AI টুলের নাম দেখবে না; বরং বুঝতে পারবে—
+- AI কী, কীভাবে কাজ করে এবং মানুষের জীবনে কী প্রভাব ফেলছে।
+- AI-এর প্রযুক্তিগত সক্ষমতা বা প্রধান বিভাগগুলো কী কী।
+- পৃথিবীর কোন কোন শিল্প ও পেশায় AI ব্যবহার হচ্ছে।
+- প্রতিটি বিভাগের ভেতরে কী কী বিষয়, ফিচার ও ব্যবহার রয়েছে।
+- বাস্তবে একটি কাজ শুরু থেকে শেষ পর্যন্ত AI দিয়ে কীভাবে করা যায়।
+সবচেয়ে গুরুত্বপূর্ণ বিষয়: AI-এর বিভাগ আর AI ব্যবহারের ক্ষেত্র এক জিনিস নয়। যেমন, AI Text একটি প্রযুক্তিগত সক্ষমতা; Healthcare হলো AI ব্যবহারের একটি ক্ষেত্র। আবার AI for Content Creation হলো একটি নির্দিষ্ট কাজের জগত। ওয়েবসাইটে এই তিনটি বিষয় আলাদা স্তরে দেখালে পুরো কাঠামো অনেক সহজে বোঝা যাবে।
+ওয়েবসাইটের মূল কাঠামো
+AI ATLAS
+THE WORLD OF ARTIFICIAL INTELLIGENCE
+
+একটি জায়গায় জানুন AI-এর পুরো জগৎ
+
+AI — Artificial Intelligence
+
+মূল প্রবেশদ্বার
+
+
+প্রযুক্তিগত সক্ষমতা
+২৫+
+AI কী করতে পারে
+
+ইন্ডাস্ট্রি
+২২+
+কোথায় AI ব্যবহৃত হয়
+
+বিশেষায়িত ক্ষেত্র
+১৫+
+বিশেষ কাজ ও গবেষণা
+
+
+
+AI FOR CONTENT CREATION
+
+কনটেন্ট তৈরির প্রতিটি ধাপে AI-এর ব্যবহার
+
+
+PRACTICAL AI WORKFLOWS
+
+বাস্তব কাজের শুরু থেকে শেষ পর্যন্ত ধাপে ধাপে শেখা
+
+
+এখানে ২৫, ২২ ও ১৫ সংখ্যাগুলোকে একটি প্রাথমিক শিক্ষামূলক শ্রেণিবিন্যাস হিসেবে ধরব—পৃথিবীতে AI-এর বিভাগ ঠিক এতটিই, এমন দাবি করব না। কারণ নতুন প্রযুক্তি ও প্রয়োগক্ষেত্রের সঙ্গে এই মানচিত্র আরও বড় হতে পারে।
+মানুষ ওয়েবসাইটে কীভাবে চলবে?
+আমার পরামর্শ, পুরো ওয়েবসাইটের নেভিগেশন হবে এই ধারায়:
+
+AI → প্রধান বিভাগ → উপবিভাগ → ফিচার → ব্যবহার → বাস্তব উদাহরণ → শেখার পদ্ধতি।
+
+কেন্দ্রে থাকবে বড় একটি AI বাটন বা কেন্দ্রীয় নোড। সেখানে ক্লিক করলে তিনটি প্রধান শাখা ফুলের পাপড়ির মতো ছড়িয়ে পড়বে। কোনো শাখায় ক্লিক করলে তার উপবিভাগগুলো সংযোগ-লাইনসহ দেখা যাবে। এরপর কোনো উপবিভাগে ক্লিক করলে তার ফিচার ও ব্যাখ্যার আলাদা পৃষ্ঠা বা প্যানেল খুলবে।
+
+তবে মোবাইলে পুরো নেটওয়ার্ক একসঙ্গে ছোট করে দেখানো ঠিক হবে না। সেখানে একই কাঠামো কার্ড, অ্যাকর্ডিয়ন ও ধাপে ধাপে খোলা মেনুতে দেখাতে হবে। এতে কম্পিউটার ও ফোন—দুই জায়গাতেই ব্যবহার সহজ হবে।
+
+Google AI Studio-র Build mode-এ প্রাকৃতিক ভাষায় নির্দেশ দিয়ে React-ভিত্তিক ওয়েব অ্যাপ, Node.js সার্ভার ও লাইভ প্রিভিউ তৈরি করা যায়। পরে কোড সম্পাদনা ও Cloud Run-এ প্রকাশের ব্যবস্থাও আছে। তাই এই প্রকল্পকে প্রথমে একটি ইন্টার‌্যাকটিভ ওয়েব অ্যাপ হিসেবে তৈরি করাই বাস্তবসম্মত। 
+Google AI+1
+
+ওয়েবসাইটের ভেতরে যে বিভাগগুলো থাকবে
+১. AI-এর প্রযুক্তিগত সক্ষমতা — AI Capabilities
+এখানে থাকবে AI কী কী ধরনের কাজ করতে পারে, সেই অনুযায়ী বিভাগগুলো:
+1. AI Text & Language — লেখা, অনুবাদ, সারাংশ, কনটেন্ট ও ভাষা নিয়ে কাজ।
+2. AI Research & Knowledge — গবেষণা, তথ্য সংগ্রহ, জ্ঞান বিশ্লেষণ।
+3. AI Reasoning & Problem Solving — যুক্তি, জটিল সমস্যা সমাধান ও পরিকল্পনা।
+4. AI Image & Visual Generation — ছবি ও ভিজ্যুয়াল তৈরি।
+5. AI Photography & Image Editing — ছবি সম্পাদনা, রিটাচ, ব্যাকগ্রাউন্ড পরিবর্তন।
+6. AI Graphic Design & Branding — লোগো, পোস্টার, ডিজাইন ও ব্র্যান্ডিং।
+7. AI Voice & Speech — কণ্ঠ তৈরি, ভয়েস ক্লোনিং, Speech-to-Text ও Text-to-Speech।
+8. AI Audio & Sound Design — অডিও পরিষ্কার, সাউন্ড ইফেক্ট, সাউন্ড ডিজাইন।
+9. AI Music & Singing — গান, সুর, কণ্ঠ ও সংগীত তৈরি।
+10. AI Video Generation — টেক্সট, ছবি বা রেফারেন্স থেকে ভিডিও তৈরি।
+11. AI Video Editing & Post-Production — ভিডিও এডিটিং, কালার, সাবটাইটেল, কাটিং ও পোস্ট-প্রোডাকশন।
+12. AI Animation & Motion Graphics — 2D/3D অ্যানিমেশন ও মোশন গ্রাফিক্স।
+13. AI 3D Modeling & CGI — 3D মডেল, চরিত্র, পরিবেশ, অবজেক্ট ও CGI।
+14. AI VFX & Digital Compositing — Visual Effects, Green Screen, Compositing।
+15. AI Spatial Computing & Reconstruction — 3D পরিবেশ পুনর্গঠন, Spatial Mapping ও ভার্চুয়াল স্পেস।
+16. AI Multimodal Intelligence — একই সঙ্গে লেখা, ছবি, অডিও ও ভিডিও বুঝে কাজ করা।
+17. AI Coding & Software Development — কোড লেখা, সফটওয়্যার ও অ্যাপ তৈরি।
+18. AI Robotics & Physical AI — রোবট ও বাস্তব জগতে কাজ করা বুদ্ধিমান যন্ত্র।
+19. AI Automation & Workflow — পুনরাবৃত্ত কাজ স্বয়ংক্রিয়ভাবে সম্পন্ন করা।
+20. AI Agents & Autonomous Systems — লক্ষ্য অনুযায়ী একাধিক ধাপের কাজ পরিচালনা করা।
+21. AI Data Science & Analytics — ডেটা বিশ্লেষণ ও প্যাটার্ন খুঁজে বের করা।
+22. AI Prediction & Forecasting — ভবিষ্যৎ প্রবণতা ও সম্ভাবনা অনুমান।
+23. AI Simulation & Digital Twins — বাস্তব কোনো ব্যবস্থা বা প্রক্রিয়ার ভার্চুয়াল মডেল তৈরি।
+24. AI Search & Information Retrieval — তথ্য খোঁজা, সাজানো ও প্রাসঙ্গিক তথ্য উদ্ধার।
+25. AI Security, Privacy & Governance — নিরাপত্তা, গোপনীয়তা, ঝুঁকি ও দায়িত্বশীল AI ব্যবহার।
+২. AI ব্যবহারের ক্ষেত্র — Industry Applications
+1. Healthcare & Medicine
+2. Education & Learning
+3. Finance & Banking
+4. Manufacturing & Industry
+5. Agriculture & Farming
+6. Transportation & Logistics
+7. Business & Management
+8. Marketing & Advertising
+9. Media, Entertainment & Content Creation
+10. Architecture & Engineering
+11. Science & Research
+12. Space & Astronomy
+13. Cybersecurity & Digital Safety
+14. Law & Legal Services
+15. Government & Public Services
+16. Environment & Climate Science
+17. Personal Life & Smart Homes
+18. Retail & E-commerce
+19. Travel & Hospitality
+20. Sports & Fitness
+21. Disaster Management & Humanitarian Work
+22. Defense & National Security
+৩. বিশেষায়িত ক্ষেত্র — Specialized Fields
+1. Biotechnology
+2. Drug Discovery
+3. Chemistry
+4. Material Science
+5. Geospatial Intelligence
+6. Energy Systems
+7. Supply Chain
+8. Human Resources
+9. Accounting & Auditing
+10. Translation & Linguistics
+11. Archaeology & History
+12. Forensics
+13. Oceanography
+14. Wildlife Conservation
+15. Accessibility
+৪. AI কীভাবে কাজ করে — AI Systems & Approaches
+এটি আলাদা একটি ব্যাখ্যামূলক অংশ হবে। এখানে Generative AI, Predictive AI, Classification AI, Recommendation Systems, Conversational AI, Agentic AI, Reinforcement Learning এবং Embodied AI-এর মতো ধারণা সহজ ভাষায় বোঝানো হবে। এগুলোকে উপরের তালিকার সঙ্গে গুলিয়ে ফেলা হবে না।
+৫. AI for Content Creation
+এটি ওয়েবসাইটের সবচেয়ে গুরুত্বপূর্ণ ব্যবহারিক অংশগুলোর একটি হবে। এখানে আলাদা করে থাকবে:
+1. AI Content Strategy & Ideation
+2. AI Research & Fact Verification
+3. AI Text & Language
+4. AI Image, Photography & Graphic Design
+5. AI Video Production & Editing
+6. AI Voice & Speech
+7. AI Audio & Sound Design
+8. AI 3D & CGI
+9. AI Animation & Motion Graphics
+10. AI Presentation & Document Design
+11. AI Data Visualization & Infographics
+12. AI Web & Interactive Content
+13. AI Coding & Creative Technology
+14. AI Localization & Accessibility
+15. AI Content Repurposing & Multiplatform Adaptation
+16. AI Content Marketing, SEO & Audience Growth
+17. AI Publishing & Distribution
+18. AI Automation & AI Agents
+19. AI Audience Engagement & Community Management
+20. AI Content Analytics & Performance Optimization
+21. AI Content Quality, Ethics, Copyright & Safety
+এভাবে প্রথমে মানুষ AI-এর বিশাল জগৎ চিনবে, এরপর নিজের আগ্রহের বিষয় ধরে গভীরে যেতে পারবে।
+
+AI Studio-তে দেওয়ার জন্য মূল নির্দেশনা
+নিচের নির্দেশনাটি Google AI Studio-এর Build mode-এ প্রথম প্রম্পট হিসেবে ব্যবহার করবে। পুরো ওয়েবসাইটের কাঠামো, ডিজাইন, তথ্যের বিন্যাস ও কাজ করার পদ্ধতি এতে দেওয়া আছে।
+PROJECT: AI ATLAS — THE WORLD OF ARTIFICIAL INTELLIGENCE
+Build a complete, modern, responsive, interactive educational website named AI ATLAS.
+
+Full name: AI Atlas — The World of Artificial Intelligence
+Bangla title: AI ATLAS — কৃত্রিম বুদ্ধিমত্তার পুরো জগৎ
+Tagline: Explore. Understand. Create. Innovate.
+Bangla tagline: AI-এর জগৎ জানুন, বুঝুন এবং কাজে লাগাতে শিখুন।
+1. ওয়েবসাইটের মূল উদ্দেশ্য
+এটি কোনো সাধারণ AI chatbot, AI tool directory বা শুধু content creation-এর ওয়েবসাইট হবে না।
+
+এটি হবে একটি পূর্ণাঙ্গ Interactive AI Knowledge Map & Learning Platform। পৃথিবীতে AI কী কী কাজ করতে পারে, কোন কোন প্রযুক্তিগত বিভাগে কাজ করে, কোন কোন শিল্প ও পেশায় ব্যবহৃত হয় এবং বাস্তবে কীভাবে ব্যবহার করতে হয়—সবকিছু একটি সহজ, সুন্দর ও ইন্টার‌্যাকটিভ কাঠামোয় শেখানো হবে।
+
+ওয়েবসাইটটি এমনভাবে তৈরি করতে হবে, যাতে একজন সাধারণ মানুষ, শিক্ষার্থী, শিক্ষক, উদ্যোক্তা, চাকরিজীবী, গবেষক কিংবা কনটেন্ট ক্রিয়েটর—যে কেউ সহজে নিজের প্রয়োজনীয় বিষয় খুঁজে পায়।
+
+ওয়েবসাইটের সব তথ্য প্রথমে বাংলায় থাকবে। গুরুত্বপূর্ণ ইংরেজি টার্ম পাশাপাশি রাখা হবে। Bangla/English ভাষা পরিবর্তনের ব্যবস্থা থাকবে। লেখা সহজ, পরিষ্কার ও শিক্ষানবিশ-বান্ধব হতে হবে।
+2. ডিজাইন ও ভিজ্যুয়াল পরিচিতি
+একটি Premium, Futuristic, Minimal, Scientific ও Educational Design তৈরি করো।
+
+ডিজাইনের ধারণা:
+- ডার্ক নেভি বা গভীর নীল ব্যাকগ্রাউন্ড।
+- Purple, Electric Blue, Cyan এবং সামান্য Violet glow।
+- গুরুত্বপূর্ণ AI নোড ও সংযোগ-লাইনে সুন্দর gradient।
+- Glassmorphism খুব সীমিত ও পরিমিতভাবে ব্যবহার করবে।
+- সুন্দর, পরিষ্কার, আধুনিক কার্ড ও মাইক্রো-অ্যানিমেশন।
+- অপ্রয়োজনীয় অতিরিক্ত glow, animation বা রঙের ভিড় করবে না।
+- বাংলা লেখার জন্য Hind Siliguri বা Noto Sans Bengali-এর মতো উপযুক্ত ফন্ট ব্যবহার করবে।
+- Desktop, Laptop, Tablet ও Mobile—সব ডিভাইসে সম্পূর্ণ Responsive হতে হবে।
+- প্রতিটি পৃষ্ঠা পড়তে আরামদায়ক এবং নেভিগেট করতে সহজ হতে হবে।
+ওয়েবসাইটটিকে এমনভাবে ডিজাইন করবে যেন এটি একটি ডিজিটাল AI বিশ্বমানচিত্রের মধ্যে প্রবেশ করার অভিজ্ঞতা দেয়।
+3. Homepage — প্রথম পৃষ্ঠা
+প্রথম পৃষ্ঠায় থাকবে:
+A. Header / Navigation Bar
+বাম দিকে AI ATLAS লোগো ও নাম।
+
+Navigation:
+- Home
+- Explore AI
+- AI Capabilities
+- AI Industries
+- Specialized Fields
+- AI for Content Creation
+- Practical Workflows
+- About AI Atlas
+ডান দিকে:
+- Search icon
+- বাংলা / English Language Switch
+- Theme control, প্রয়োজনে
+- Mobile menu
+Header সহজ, পরিপাটি ও sticky হতে পারে।
+B. Hero Section
+বড় করে দেখাবে:
+
+AI ATLAS
+THE WORLD OF ARTIFICIAL INTELLIGENCE
+
+সাব-টাইটেল:
+
+“একটি জায়গায় আবিষ্কার করুন কৃত্রিম বুদ্ধিমত্তার বিশাল জগৎ—AI কী করতে পারে, কোথায় ব্যবহৃত হয় এবং কীভাবে বাস্তবে কাজে লাগানো যায়।”
+
+Hero-এর মাঝখানে একটি বড়, আকর্ষণীয়, গোলাকার বা futuristic AI কেন্দ্রীয় বাটন থাকবে।
+
+বাটনের মধ্যে থাকবে:
+AI
+
+এর নিচে থাকবে:
+Explore the World of AI
+
+কেন্দ্রীয় AI বাটনে Click বা Tap করলে একটি সুন্দর Branching AI Map খুলবে।
+C. Search Field
+AI কেন্দ্রীয় বাটনের আশেপাশে বা নিচে থাকবে একটি বড় Search Input।
+
+Placeholder:
+“এখানে টাইপ করুন — যেমন: আমি একটি ভিডিও তৈরি করতে চাই”
+
+Search এমনভাবে কাজ করবে:
+- বাংলা ও ইংরেজি শব্দ দিয়ে বিভাগ খুঁজতে পারবে।
+- AI Text, AI Image, AI Video, AI Voice, AI 3D ইত্যাদি লিখলে সংশ্লিষ্ট বিভাগ দেখাবে।
+- “আমি একটি বিজ্ঞাপন তৈরি করতে চাই” লিখলে প্রয়োজনীয় AI বিভাগ ও workflow সাজেস্ট করবে।
+- “আমি একটি ওয়েবসাইট বানাতে চাই” লিখলে AI Coding, Web Development ও সংশ্লিষ্ট বিভাগ দেখাবে।
+- Search result-এ সরাসরি সংশ্লিষ্ট বিভাগ, উপবিভাগ ও শেখার পৃষ্ঠা খোলার সুযোগ থাকবে।
+- ভুল বানান বা কাছাকাছি শব্দ হলেও যতটা সম্ভব সম্পর্কিত ফলাফল দেখাবে।
+এটি শুরুতে category data-ভিত্তিক search হবে। শুধু search চালানোর জন্য Gemini API বাধ্যতামূলক করবে না।
+D. AI-এর পরিচিতি ও প্রভাব
+Hero-এর পরে ছোট ও সুন্দর section:
+- AI কী?
+- Artificial Intelligence কীভাবে কাজ করে?
+- AI কেন গুরুত্বপূর্ণ?
+- বর্তমানে পৃথিবীতে AI কী ধরনের পরিবর্তন আনছে?
+- মানুষ, শিক্ষা, ব্যবসা, বিজ্ঞান, শিল্প ও প্রযুক্তিতে AI-এর প্রভাব কী?
+এর পাশে বা নিচে থাকবে দুটি পৃথক অংশ:
+
+AI-এর উপকারিতা
+- সময় ও শ্রম বাঁচানো
+- দ্রুত তথ্য বিশ্লেষণ
+- নতুন কিছু তৈরি
+- কাজের দক্ষতা বৃদ্ধি
+- গবেষণা ও উদ্ভাবনে সহায়তা
+- বিপুল তথ্য থেকে প্যাটার্ন খুঁজে বের করা
+AI-এর সীমাবদ্ধতা ও ঝুঁকি
+- ভুল তথ্য তৈরি
+- পক্ষপাত বা Bias
+- Privacy ও Data Security
+- Copyright ও Intellectual Property
+- অতিরিক্ত নির্ভরশীলতা
+- চাকরি ও কাজের ধরনে পরিবর্তন
+- অপব্যবহার ও Deepfake
+প্রতিটি বিষয়ে “আরও জানুন” বাটন থাকবে।
+
+বিশ্বে AI-এর প্রভাব নিয়ে কোনো অযাচাইকৃত পরিসংখ্যান তৈরি করবে না। ভবিষ্যতে যাচাইকৃত তথ্য যোগ করার মতো content structure রাখবে।
+4. Explore AI — কেন্দ্রীয় ইন্টার‌্যাকটিভ মানচিত্র
+এটাই ওয়েবসাইটের সবচেয়ে গুরুত্বপূর্ণ ফিচার।
+
+কেন্দ্রে একটি বড় Node থাকবে:
+
+AI — Artificial Intelligence
+
+এই কেন্দ্রীয় Node-এ ক্লিক করলে তিনটি প্রধান শাখা সুন্দরভাবে চারদিকে ছড়িয়ে পড়বে। শাখাগুলো হবে ফুলের পাপড়ি বা Neural Network-এর মতো।
+তিনটি প্রধান শাখা
+1. AI Capabilities — প্রযুক্তিগত সক্ষমতা
+2. AI Industry Applications — শিল্প ও ব্যবহারক্ষেত্র
+3. AI Specialized Fields — বিশেষায়িত ক্ষেত্র
+প্রতিটি শাখার নিজস্ব রঙ, আইকন ও পরিচিতি থাকবে।
+
+প্রথমে শুধু এই তিনটি প্রধান শাখা দেখাবে। ব্যবহারকারী কোনো শাখায় Click করলে তার অধীন বিভাগের নোডগুলো অ্যানিমেশনের মাধ্যমে খুলবে।
+
+এরপর কোনো বিভাগে Click করলে তার subcategories দেখা যাবে।
+
+তারপর subcategory বা feature-এ Click করলে বিস্তারিত পৃষ্ঠা খুলবে।
+
+Navigation Structure:
+
+AI
+→ Main Division
+→ Category
+→ Subcategory
+→ Feature
+→ Uses & Examples
+→ Practical Learning
+
+প্রতিটি Node-এর সঙ্গে Connecting Line থাকবে। ব্যবহারকারী যেন চোখ দিয়ে বুঝতে পারে কোন বিষয় কোন বিভাগের অন্তর্ভুক্ত।
+
+মানচিত্রে নিচের সুবিধাগুলো থাকবে:
+- Zoom In / Zoom Out
+- Drag & Move
+- Expand / Collapse
+- Back to Parent
+- Fit Entire Map
+- Search in Map
+- Map View / List View
+- Selected Node Highlight
+- Breadcrumb Navigation
+সম্ভব হলে React Flow (@xyflow/react) বা সমমানের লাইব্রেরি ব্যবহার করবে। কাজ না করলে Custom SVG-based Interactive Node Graph তৈরি করবে।
+
+Desktop-এ বড় Interactive Map দেখাবে। Mobile-এ ছোট ও অস্পষ্ট Graph দেখানোর বদলে একই hierarchy card, accordion ও expandable branch-এর মাধ্যমে দেখাবে।
+5. AI Capabilities — প্রযুক্তিগত সক্ষমতার বিভাগসমূহ
+এই বিভাগে নিচের ২৫টি মূল ক্যাটাগরি থাকবে।
+
+প্রতিটি ক্যাটাগরির আলাদা আইকন, রঙ, পরিচিতি এবং বিস্তারিত পৃষ্ঠা থাকবে।
+1. AI Text & Language
+2. AI Research & Knowledge
+3. AI Reasoning & Problem Solving
+4. AI Image & Visual Generation
+5. AI Photography & Image Editing
+6. AI Graphic Design & Branding
+7. AI Voice & Speech
+8. AI Audio & Sound Design
+9. AI Music & Singing
+10. AI Video Generation
+11. AI Video Editing & Post-Production
+12. AI Animation & Motion Graphics
+13. AI 3D Modeling & CGI
+14. AI VFX & Digital Compositing
+15. AI Spatial Computing & Reconstruction
+16. AI Multimodal Intelligence
+17. AI Coding & Software Development
+18. AI Robotics & Physical AI
+19. AI Automation & Workflow
+20. AI Agents & Autonomous Systems
+21. AI Data Science & Analytics
+22. AI Prediction & Forecasting
+23. AI Simulation & Digital Twins
+24. AI Search & Information Retrieval
+25. AI Security, Privacy & Governance
+প্রতিটি ক্যাটাগরির বিস্তারিত পৃষ্ঠায় থাকবে
+1. বিভাগটির বাংলা নাম ও ইংরেজি নাম।
+2. সহজ ভাষায় পরিচিতি।
+3. এটি আসলে কী?
+4. এটি কীভাবে কাজ করে—সহজ ব্যাখ্যা।
+5. এই প্রযুক্তি দিয়ে কী কী কাজ করা যায়?
+6. এর প্রধান Subcategories।
+7. প্রতিটি Subcategory-এর বিস্তারিত Feature List।
+8. প্রতিটি Feature দিয়ে কী কাজ করা যায়।
+9. বাস্তব জীবনের উদাহরণ।
+10. কোন কোন পেশা বা শিল্পে এটি ব্যবহৃত হয়।
+11. পরিচিত AI Tools বা Platforms-এর উদাহরণ।
+12. একটি সাধারণ Practical Example।
+13. Beginner Learning Guide।
+14. Advanced Learning Topics।
+15. Limitations, Risks ও সতর্কতা।
+16. Related AI Categories।
+Subcategory ও Feature-এর তথ্য লেখার নিয়ম
+প্রতিটি বিভাগের ভেতরে শুধু কয়েকটি নাম লিখে থেমে যাবে না।
+
+উদাহরণ হিসেবে AI Text & Language খুললে সম্ভাব্য বিষয়গুলো থাকবে:
+- AI Writing
+- AI Copywriting
+- AI Blog Writing
+- AI Article Writing
+- AI Script Writing
+- AI Storytelling
+- AI Summarization
+- AI Translation
+- AI Grammar Correction
+- AI Proofreading
+- AI Paraphrasing
+- AI Email Writing
+- AI Report Writing
+- AI Academic Writing Assistance
+- AI Chatbots
+- AI Question Answering
+- AI Text Classification
+- AI Sentiment Analysis
+- AI Information Extraction
+- AI Language Learning
+- AI Prompt Engineering
+- AI Document Understanding
+প্রতিটি বিষয়ের জন্য সহজ বাংলা বর্ণনা তৈরি করবে—এটি কী, কী কাজে লাগে এবং কীভাবে ব্যবহার করা হয়।
+
+এটি একটি উদাহরণ। একইভাবে প্রতিটি মূল ক্যাটাগরির অধীনে যথাযথ Subcategory ও Feature তৈরি করতে হবে।
+
+একটি বিষয় অন্য বিভাগের সঙ্গে সম্পর্কিত হলে Related Topics হিসেবে লিংক দেবে। একই তথ্য অপ্রয়োজনীয়ভাবে বারবার কপি করবে না।
+6. AI Industry Applications — AI কোন কোন ক্ষেত্রে ব্যবহৃত হচ্ছে
+এখানে ২২টি প্রধান ব্যবহারক্ষেত্র থাকবে:
+1. Healthcare & Medicine
+2. Education & Learning
+3. Finance & Banking
+4. Manufacturing & Industry
+5. Agriculture & Farming
+6. Transportation & Logistics
+7. Business & Management
+8. Marketing & Advertising
+9. Media, Entertainment & Content Creation
+10. Architecture & Engineering
+11. Science & Research
+12. Space & Astronomy
+13. Cybersecurity & Digital Safety
+14. Law & Legal Services
+15. Government & Public Services
+16. Environment & Climate Science
+17. Personal Life & Smart Homes
+18. Retail & E-commerce
+19. Travel & Hospitality
+20. Sports & Fitness
+21. Disaster Management & Humanitarian Work
+22. Defense & National Security
+প্রতিটি Industry-এর পৃষ্ঠায় থাকবে:
+- AI কীভাবে এই ক্ষেত্রে ব্যবহৃত হচ্ছে?
+- এই ক্ষেত্রে AI কোন কোন কাজ করছে?
+- কী কী সমস্যা সমাধান করছে?
+- কোন কোন কাজ স্বয়ংক্রিয় করছে?
+- মানুষের কাজকে কীভাবে সহায়তা করছে?
+- বাস্তব উদাহরণ।
+- সংশ্লিষ্ট AI Capabilities।
+- সংশ্লিষ্ট Specialized Fields।
+- সম্ভাব্য ভবিষ্যৎ ব্যবহার।
+- ঝুঁকি ও সীমাবদ্ধতা।
+উদাহরণ: Healthcare খুললে Medical Image Analysis, Disease Detection Support, Medical Documentation, Drug Research Support, Patient Monitoring ইত্যাদি বিষয় দেখাবে। এগুলো কীভাবে কাজে লাগে সহজ ভাষায় ব্যাখ্যা করবে। AI-কে চিকিৎসকের বিকল্প হিসেবে উপস্থাপন করবে না।
+7. AI Specialized Fields — বিশেষায়িত ক্ষেত্র
+এখানে নিচের ১৫টি ক্ষেত্র থাকবে:
+1. Biotechnology
+2. Drug Discovery
+3. Chemistry
+4. Material Science
+5. Geospatial Intelligence
+6. Energy Systems
+7. Supply Chain
+8. Human Resources
+9. Accounting & Auditing
+10. Translation & Linguistics
+11. Archaeology & History
+12. Forensics
+13. Oceanography
+14. Wildlife Conservation
+15. Accessibility
+প্রতিটি ক্ষেত্রের:
+- পরিচিতি
+- AI-এর ব্যবহার
+- কী কী কাজ করা যায়
+- উপবিভাগ
+- বাস্তব উদাহরণ
+- সংশ্লিষ্ট প্রযুক্তিগত বিভাগ
+- সংশ্লিষ্ট Industry
+- প্রয়োজনীয় জ্ঞান ও সতর্কতা
+সহজ ভাষায় বিস্তারিতভাবে সাজাবে।
+8. AI Systems & Approaches — AI-এর ধরন ও কার্যপদ্ধতি
+মূল তিনটি শাখার বাইরে এটি একটি পৃথক শেখার অংশ হবে।
+
+এখানে অন্তত নিচের ধারণাগুলো থাকবে:
+- Generative AI
+- Predictive AI
+- Classification AI
+- Recognition & Detection AI
+- Recommendation Systems
+- Conversational AI
+- Agentic AI
+- Reinforcement Learning
+- Embodied AI
+- Hybrid AI Systems
+প্রতিটি ধারণার মধ্যে পার্থক্য, কাজের ধরন ও বাস্তব উদাহরণ থাকবে।
+
+কোনো একটি প্রযুক্তিকে অন্যটির সমার্থক হিসেবে দেখাবে না।
+9. AI for Content Creation — কনটেন্ট তৈরিতে AI
+প্রথমে ব্যবহারকারী AI-এর সামগ্রিক জগৎ দেখবে। এরপর Homepage স্ক্রল করলে একটি বড়, আকর্ষণীয় এবং বিশেষভাবে ডিজাইন করা Section আসবে:
+
+AI FOR CONTENT CREATION
+“কনটেন্ট তৈরির প্রতিটি ধাপে কৃত্রিম বুদ্ধিমত্তার ব্যবহার।”
+
+এখানে একটি আলাদা Interactive Mind Map থাকবে।
+
+এর ২১টি প্রধান বিভাগ:
+1. AI Content Strategy & Ideation
+2. AI Research & Fact Verification
+3. AI Text & Language
+4. AI Image, Photography & Graphic Design
+5. AI Video Production & Editing
+6. AI Voice & Speech
+7. AI Audio & Sound Design
+8. AI 3D & CGI
+9. AI Animation & Motion Graphics
+10. AI Presentation & Document Design
+11. AI Data Visualization & Infographics
+12. AI Web & Interactive Content
+13. AI Coding & Creative Technology
+14. AI Localization & Accessibility
+15. AI Content Repurposing & Multiplatform Adaptation
+16. AI Content Marketing, SEO & Audience Growth
+17. AI Publishing & Distribution
+18. AI Automation & AI Agents
+19. AI Audience Engagement & Community Management
+20. AI Content Analytics & Performance Optimization
+21. AI Content Quality, Ethics, Copyright & Safety
+প্রতিটি বিভাগে থাকবে:
+- এটি কী?
+- কনটেন্ট তৈরির কোন কাজে লাগে?
+- কী কী কাজ করা যায়?
+- Subcategories ও Features।
+- প্রয়োজনীয় AI Tools-এর উদাহরণ।
+- একটি বাস্তব ব্যবহারিক উদাহরণ।
+- ধাপে ধাপে শেখার পদ্ধতি।
+- Sample Prompts।
+- Output Example।
+- সংশ্লিষ্ট অন্য বিভাগ।
+বিশেষভাবে আলাদা করে দেখাবে:
+
+AI Text: আইডিয়া, রিসার্চ, স্ক্রিপ্ট, কপি, আর্টিকেল, ক্যাপশন।
+AI Image: Image Generation, Editing, Retouching, Design, Branding।
+AI Voice: Voice Generation, Voice Cloning, Narration, Transcription।
+AI Audio: Noise Removal, Sound Effects, Audio Enhancement, Sound Design।
+AI Music: Music Generation, Melody, Singing ও Audio Composition।
+AI Video: Text-to-Video, Image-to-Video, Video Editing, Scene Generation।
+AI 3D & CGI: Modeling, Texturing, Character, Environment, Rendering, Simulation।
+AI Animation: 2D Animation, 3D Animation, Character Animation, Motion Graphics।
+AI VFX: Compositing, Object Removal, Background Replacement, Visual Effects।
+
+AI Video, AI Voice, AI Audio এবং AI 3D & CGI-কে এক বিভাগে মিশিয়ে ফেলবে না। এগুলোকে আলাদা প্রযুক্তিগত কাজ হিসেবে বুঝিয়ে দেবে এবং যেখানে সম্পর্ক আছে সেখানে Related Topics দেখাবে।
+10. Practical Workflows — বাস্তবে AI দিয়ে কাজ শেখা
+এই অংশটি খুবই গুরুত্বপূর্ণ।
+
+একজন মানুষ শুধু AI-এর বিভাগগুলো জানলেই হবে না; বাস্তবে একটি কাজ কীভাবে শুরু থেকে শেষ পর্যন্ত করতে হয়, সেটাও শিখতে পারবে।
+
+প্রথম Practical Workflow হবে:
+“AI দিয়ে একটি YouTube ভিডিও তৈরি”
+একটি বড় Interactive Flowchart বা Branching Timeline তৈরি করো।
+
+প্রথম Node:
+আমি একটি YouTube ভিডিও তৈরি করতে চাই।
+
+এরপর নিচের ধাপগুলো সংযোগ-লাইন দিয়ে ধারাবাহিকভাবে দেখাবে:
+1. Goal & Audience Selection — ভিডিওর উদ্দেশ্য ও দর্শক ঠিক করা।
+2. Idea Generation — ভিডিওর আইডিয়া তৈরি।
+3. Topic Research — বিষয় নিয়ে গবেষণা।
+4. Fact Verification — তথ্য যাচাই।
+5. Content Outline — কনটেন্টের কাঠামো তৈরি।
+6. Script Writing — স্ক্রিপ্ট লেখা।
+7. Storyboard — দৃশ্য পরিকল্পনা।
+8. Visual Asset Creation — ছবি ও প্রয়োজনীয় ভিজ্যুয়াল তৈরি।
+9. Voiceover — ভয়েসওভার তৈরি বা রেকর্ড।
+10. Audio & Sound Design — অডিও ও সাউন্ড ডিজাইন।
+11. Video Production — ভিডিও ফুটেজ বা AI Video তৈরি।
+12. Editing & Post-Production — ভিডিও সম্পাদনা।
+13. Animation, Motion & VFX — প্রয়োজনীয় মোশন ও ভিজ্যুয়াল ইফেক্ট।
+14. Captions & Subtitles — সাবটাইটেল তৈরি।
+15. Thumbnail Design — থাম্বনেইল তৈরি।
+16. Title & SEO — টাইটেল, ডিসক্রিপশন ও সার্চ অপটিমাইজেশন।
+17. Publishing — ভিডিও প্রকাশ।
+18. Analytics & Optimization — ফলাফল বিশ্লেষণ ও উন্নয়ন।
+প্রতিটি ধাপে Click করলে আলাদা Interactive Panel খুলবে। সেখানে দেখাবে:
+- এই ধাপটি কেন প্রয়োজন?
+- এখানে কী কাজ করা হয়?
+- কোন AI বিভাগের ব্যবহার হবে?
+- সম্ভাব্য AI Tools-এর উদাহরণ।
+- কী Input লাগবে?
+- কী Output তৈরি হবে?
+- কীভাবে কাজ করতে হবে?
+- একটি Sample Prompt।
+- একটি Practical Example।
+- আগের ধাপের সঙ্গে সম্পর্ক।
+- পরবর্তী ধাপে কীভাবে যাবে?
+উদাহরণ: Idea Generation ধাপে ক্লিক করলে AI Research, AI Text, AI Reasoning ইত্যাদির সঙ্গে সম্পর্ক দেখাবে। Script Writing ধাপে গেলে AI Text & Language-এর প্রয়োজনীয় ফিচারগুলো দেখাবে।
+
+এটি এমনভাবে বানাবে যেন একটি স্লাইডের কোনো ধাপে ক্লিক করলে তার নিচে আরও কয়েকটি ধাপ খুলে যায় এবং সেগুলো সংযোগ-লাইন দিয়ে অন্য ধাপের সঙ্গে যুক্ত থাকে।
+
+পরবর্তীতে আরও Workflow যোগ করা যাবে:
+- AI দিয়ে একটি বিজ্ঞাপন তৈরি।
+- AI দিয়ে একটি ব্যবসার Branding।
+- AI দিয়ে একটি Online Course তৈরি।
+- AI দিয়ে একটি Documentary তৈরি।
+- AI দিয়ে একটি Website তৈরি।
+- AI দিয়ে একটি Presentation তৈরি।
+11. Category Detail Page — বিস্তারিত শেখার ইন্টারফেস
+যখন কোনো ব্যবহারকারী নির্দিষ্ট বিভাগ বা Feature-এ ক্লিক করবে, তখন একটি আলাদা সুন্দর বিস্তারিত পৃষ্ঠা অথবা Side Panel খুলবে।
+
+প্রতিটি Feature-এর পৃষ্ঠায় এই বিন্যাস থাকবে:
+
+১. নাম: বাংলা নাম এবং English Technical Name।
+২. পরিচিতি: সহজ ভাষায় এটি কী।
+৩. কাজ: এটি দিয়ে কী করা হয়।
+৪. ব্যবহার: কী কী কাজে লাগানো যায়।
+৫. উদাহরণ: বাস্তব জীবনের কয়েকটি উদাহরণ।
+৬. Tools: পরিচিত ও বাস্তব AI Tools-এর উদাহরণ।
+৭. Workflow: ব্যবহার করার সাধারণ ধাপ।
+৮. Sample Prompt: একটি ব্যবহারযোগ্য Prompt।
+৯. Output: কী ধরনের ফলাফল পাওয়া যায়।
+১০. Limitations: এর সীমাবদ্ধতা ও ভুলের সম্ভাবনা।
+১১. Related Topics: একই বিষয়ের কাছাকাছি অন্যান্য Feature।
+১২. Learning Path: এরপর কোন বিষয় শিখলে ভালো হবে।
+
+কোনো Feature-এর জন্য নির্ভরযোগ্য তথ্য না থাকলে বানিয়ে লিখবে না। প্রয়োজন হলে “তথ্য যাচাই প্রয়োজন” হিসেবে চিহ্নিত করবে।
+12. Global Learning Experience
+ওয়েবসাইটে একটি পরিষ্কার Learning Navigation থাকবে:
+- Discover AI — AI-এর জগৎ পরিচিত হওয়া।
+- Explore Categories — সব বিভাগ দেখা।
+- Understand Features — প্রতিটি ফিচার বোঝা।
+- Learn Practical Uses — বাস্তব প্রয়োগ শেখা।
+- Follow Workflows — ধাপে ধাপে কাজ শেখা।
+ব্যবহারকারীরা যেন:
+- কোনো Topic Bookmark করতে পারে।
+- Recently Viewed Topics দেখতে পারে।
+- Related Topics-এ যেতে পারে।
+- Beginner, Intermediate ও Advanced ধরনের Learning Level দেখতে পারে।
+- এক বিভাগ থেকে অন্য বিভাগে সহজে যেতে পারে।
+প্রথম সংস্করণে কোনো বাধ্যতামূলক Login বা User Account লাগবে না। Bookmark ও Recently Viewed-এর মতো ছোট সুবিধা Local Storage দিয়ে করা যেতে পারে।
+13. Content Structure & Data Architecture
+ওয়েবসাইটের তথ্যগুলো React Component-এর মধ্যে এলোমেলোভাবে লিখবে না।
+
+প্রতিটি Category, Subcategory, Feature এবং Workflow আলাদা Structured Data হিসেবে রাখবে।
+
+প্রতিটি Category-এর জন্য এ ধরনের Data Fields থাকবে:
+- id
+- slug
+- title_bn
+- title_en
+- short_description
+- full_description
+- icon
+- color
+- parent_id
+- subcategories
+- features
+- use_cases
+- examples
+- tools
+- workflows
+- related_topics
+- learning_level
+- limitations
+- last_updated
+প্রতিটি Feature-এর জন্য একইভাবে আলাদা Data Object থাকবে।
+
+এমন Content Architecture তৈরি করবে, যাতে ভবিষ্যতে নতুন Category যোগ করতে বা পুরোনো Category সম্পাদনা করতে পুরো Website Code পরিবর্তন করতে না হয়।
+
+একই Category-কে একাধিক জায়গায় দেখাতে হলে একই তথ্যের Reference ব্যবহার করবে; অপ্রয়োজনীয় Duplicate তৈরি করবে না।
+
+প্রথম সংস্করণে Structured Local Data দিয়ে ওয়েবসাইট তৈরি করবে। ভবিষ্যতে Database বা CMS যুক্ত করার উপযোগী Architecture রাখবে।
+14. Search, Navigation & User Experience
+- Global Search সব বিভাগ ও Feature খুঁজবে।
+- Search Result-এ Category Path দেখাবে।
+- Breadcrumb থাকবে।
+- প্রতিটি Details Page-এ Back ও Related Topics থাকবে।
+- কোনো বাটন যেন শুধু ডিজাইনের জন্য না থাকে; সব Interactive Element কাজ করতে হবে।
+- Loading, Empty Result ও Error State ঠিকভাবে দেখাতে হবে।
+- Keyboard Navigation ও Accessibility বিবেচনায় রাখতে হবে।
+- ছোট স্ক্রিনে কোনো লেখা, Button বা Node যেন কেটে না যায়।
+- Animation যেন Website ধীর না করে।
+- ব্যবহারকারী যেন কখনো বুঝতে না পারে যে সে কোথায় আটকে গেছে।
+15. গুরুত্বপূর্ণ তথ্যগত নির্দেশনা
+AI-এর বিভাগগুলোর সংখ্যা কোনো আন্তর্জাতিকভাবে নির্দিষ্ট ও চূড়ান্ত সংখ্যা হিসেবে দাবি করবে না।
+
+এখানে দেওয়া ২৫টি AI Capability, ২২টি Industry Application এবং ১৫টি Specialized Field হলো একটি প্রাথমিক শিক্ষামূলক Taxonomy বা Knowledge Map।
+
+নতুন প্রযুক্তি, নতুন Industry এবং নতুন AI Application যুক্ত করার সুযোগ রাখতে হবে।
+
+একই প্রযুক্তি একাধিক Industry-তে ব্যবহার হতে পারে। তাই Category, Industry এবং Specialized Field-এর মধ্যে সম্পর্ক দেখাবে।
+
+AI Text বা AI Image-এর মতো প্রযুক্তিগত সক্ষমতা এবং Healthcare বা Education-এর মতো ব্যবহারক্ষেত্রকে একই ধরনের বিভাগ হিসেবে উপস্থাপন করবে না।
+
+Content Creation-কে আলাদা Practical Application Track হিসেবে রাখবে।
+16. Footer
+Footer-এ থাকবে:
+
+AI ATLAS
+The World of Artificial Intelligence
+
+Explore:
+- AI Capabilities
+- AI Industries
+- Specialized Fields
+- AI for Content Creation
+- Practical Workflows
+আরও থাকবে:
+- About AI Atlas
+- Contact
+- Privacy Policy
+- Terms of Use
+- Copyright
+17. Technical Requirements
+- React + TypeScript ব্যবহার করো।
+- পরিচ্ছন্ন Component-based Architecture তৈরি করো।
+- উপযুক্ত CSS বা Tailwind CSS ব্যবহার করতে পারো।
+- প্রয়োজন অনুযায়ী Lucide Icons ব্যবহার করো।
+- Interactive Map-এর জন্য React Flow বা সমমানের সমাধান ব্যবহার করো।
+- প্রয়োজন হলে lightweight animation library ব্যবহার করো।
+- Google AI Studio Build environment-এর সঙ্গে সামঞ্জস্যপূর্ণ কোড লিখবে।
+- কোনো অপ্রয়োজনীয় Gemini API Call করবে না।
+- Gemini API প্রয়োজন না হলে API Key চাইবে না।
+- ভবিষ্যতে AI-powered assistant যোগ করার উপযোগী Architecture রাখবে।
+- SEO-friendly title, description ও route structure রাখবে।
+18. Build & Quality Assurance
+প্রথমে পুরো Website Architecture তৈরি করো, তারপর কার্যকর ওয়েবসাইট তৈরি করো।
+
+শুধু Static Design বা Screenshot-এর মতো Mockup বানাবে না।
+
+প্রতিটি প্রধান বাটন, Search, Category Node, Subcategory, Feature Page, Map Control, Navigation Link এবং Workflow Step কার্যকর হতে হবে।
+
+প্রাথমিক কনটেন্ট হিসেবে সব ২৫টি Capability, ২২টি Industry Application, ১৫টি Specialized Field এবং ২১টি Content Creation বিভাগ যুক্ত করো।
+
+প্রতিটি বিভাগের জন্য অন্তত একটি বাস্তবসম্মত পরিচিতি এবং কয়েকটি অর্থপূর্ণ Subcategory/Feature দাও। যতটা সম্ভব যথাযথ বর্ণনা পূরণ করো। খালি Placeholder, Lorem Ipsum বা শুধু নামের তালিকা দেবে না।
+
+Build সম্পন্ন হলে:
+1. সব পৃষ্ঠা পরীক্ষা করো।
+2. প্রতিটি বিভাগে Click করে Navigation পরীক্ষা করো।
+3. Search পরীক্ষা করো।
+4. Map-এর Expand, Collapse ও Back পরীক্ষা করো।
+5. Mobile Responsive Layout পরীক্ষা করো।
+6. Console Error এবং Build Error ঠিক করো।
+7. কোনো Dead Button বা Broken Link যেন না থাকে।
+কোনো ফিচার তৈরি করতে গিয়ে সীমাবদ্ধতা দেখা দিলে সেটি বাদ দিয়ে ভুয়া কার্যকারিতা দেখাবে না। বাস্তবসম্মত বিকল্প তৈরি করবে।
+
+সবচেয়ে গুরুত্বপূর্ণ: ওয়েবসাইটটি যেন দেখতে শুধু সুন্দর না হয়; বরং AI-এর বিশাল জগৎকে একজন সাধারণ মানুষের কাছে সহজ, দৃশ্যমান, বোধগম্য এবং শেখার উপযোগী করে তোলে।
+
+এখন এই নির্দেশনা অনুযায়ী AI ATLAS ওয়েবসাইটের প্রথম পূর্ণাঙ্গ, কার্যকর ও Responsive Version তৈরি করো।
+
+
+
+
+৪. ওয়েবসাইটের ইন্টারফেসে আরও যে ৫টি বিষয় যোগ করা উচিত
+আমার মতে, তোমার মূল ধারণাকে আরও কার্যকর করতে এগুলো যোগ করা খুবই গুরুত্বপূর্ণ।
+
+১. “আমি কী করতে চাই?” — Goal-based Discovery
+
+সব মানুষ AI-এর টেকনিক্যাল নাম জানবে না। কেউ লিখবে, “আমি একটি সিনেমার মতো ভিডিও বানাতে চাই।” তাকে AI Video, AI Image, AI Voice, AI Audio, AI 3D এবং AI Editing-এর উপযুক্ত পথ দেখাবে।
+
+২. “AI কোথায় কোথায় ব্যবহৃত হচ্ছে?” — Industry Explorer
+
+একটি আলাদা Interactive পৃথিবীর মানচিত্র বা Industry Explorer রাখা যায়। সেখানে Healthcare, Agriculture, Education, Finance ইত্যাদি বেছে নিলে সেই ক্ষেত্রে AI কী করছে তা দেখাবে।
+
+৩. “একটি কাজ, অনেক AI বিভাগ” — Connected Knowledge
+
+উদাহরণ হিসেবে একটি ভিডিও তৈরির কাজের মধ্যে Text, Research, Image, Voice, Audio, Video, 3D, Animation ও Automation কীভাবে একসঙ্গে কাজ করে তা সংযোগ দিয়ে দেখাবে।
+
+৪. “শুরু থেকে শিখুন” — Learning Path
+
+একজন একেবারে নতুন শিক্ষার্থী কোথা থেকে শুরু করবে, এরপর কোন বিষয় শিখবে, তা সাজিয়ে দেবে।
+
+৫. “AI Glossary” — AI শব্দকোষ
+
+Prompt, LLM, Token, Neural Network, Generative AI, Model, Training, Inference, API, Agent, RAG, Multimodal—এ ধরনের টার্মের সহজ বাংলা অর্থ থাকবে।
+৫. কীভাবে তৈরি করবে—আমার পরামর্শ
+একবারে এত বড় ওয়েবসাইট তৈরি করতে বললে AI Studio কিছু বিভাগ সুন্দর করলেও অন্য বিভাগগুলো অসম্পূর্ণ রাখতে পারে। তাই মূল প্রম্পট দেওয়ার পর নিচের ধারাবাহিক নির্দেশনাগুলো আলাদা করে দেবে।
+ধাপ ১ — মূল ওয়েবসাইট ও ডিজাইন
+প্রথমে এটি করো
+Homepage, Header, Hero, Search, AI World Map, Responsive Design ও Navigation তৈরি করো।
+ ধাপ ১-এর নির্দেশনা কপি
+ধাপ ২ — AI বিভাগের তথ্য
+প্রথমে ২৫টি Capability, তারপর ২২টি Industry এবং ১৫টি Specialized Field-এর সব পৃষ্ঠা ও Subcategory তৈরি করো।
+ ধাপ ২-এর নির্দেশনা কপি
+ধাপ ৩ — AI for Content Creation
+২১টি Content Creation বিভাগ ও তাদের বিস্তারিত Feature তৈরি করো।
+ ধাপ ৩-এর নির্দেশনা কপি
+ধাপ ৪ — Practical Workflow
+YouTube ভিডিও তৈরির সম্পূর্ণ Interactive Flowchart তৈরি করো।
+ ধাপ ৪-এর নির্দেশনা কপি
+ধাপ ৫ — Final Testing
+সব ফিচার, কনটেন্ট, Search ও Mobile Layout পরীক্ষা করে ভুল ঠিক করো।
+ ধাপ ৫-এর নির্দেশনা কপি
+আমার বিশেষ পরামর্শ: প্রথম সংস্করণে ওয়েবসাইটটিকে একটি পূর্ণাঙ্গ AI Knowledge Map হিসেবে তৈরি করো। শুরুতেই AI chatbot, Login System, Database বা অপ্রয়োজনীয় API যুক্ত করার দরকার নেই। আগে তথ্যের কাঠামো, Navigation এবং শেখার অভিজ্ঞতা নিখুঁত করো। পরে প্রয়োজন অনুযায়ী AI-powered search, personal learning progress ও Admin Content Management যোগ করা যাবে।
+
+এইভাবে বানালে AI ATLAS শুধু AI-এর বিভিন্ন বিভাগ দেখানোর ওয়েবসাইট হবে না; এটি একটি পূর্ণাঙ্গ AI শিক্ষার রেফারেন্স প্ল্যাটফর্মে পরিণত হতে পারবে।

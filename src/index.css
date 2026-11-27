@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    --font-bn: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-bn);
+  }
+
+  body {
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Cohesive Rayhan AI Studio Hero Backdrop (Obsidian, Warm Gold, Deep Teal) */
+.studio-brand-hero {
+  background:
+    radial-gradient(ellipse 52% 46% at 14% 12%, rgba(217, 119, 6, 0.16), transparent 70%),
+    radial-gradient(ellipse 52% 46% at 86% 18%, rgba(13, 148, 136, 0.18), transparent 72%),
+    linear-gradient(180deg, #070a0d 0%, #0d1216 58%, #0a0f12 100%);
+}
+
+/* Light-adaptive subtle section surface for inner pages */
+.studio-rainbow-hero {
+  background:
+    radial-gradient(ellipse 48% 44% at 12% 10%, rgba(217, 119, 6, 0.08), transparent 70%),
+    radial-gradient(ellipse 48% 44% at 88% 16%, rgba(15, 118, 110, 0.09), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #f7f7f4 100%);
+}
+
+.dark .studio-rainbow-hero {
+  background:
+    radial-gradient(ellipse 50% 44% at 12% 10%, rgba(245, 158, 11, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 44% at 88% 16%, rgba(13, 148, 136, 0.16), transparent 72%),
+    linear-gradient(180deg, #070a0d 0%, #0d1216 60%, #090d10 100%);
+}
+
+/* Obsidian dark studio footer anchored with warm gold and deep teal */
+.studio-footer-gradient {
+  background:
+    radial-gradient(circle at 14% 20%, rgba(245, 158, 11, 0.14), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(13, 148, 136, 0.18), transparent 48%),
+    linear-gradient(180deg, #070a0d 0%, #0b1014 100%);
+}
+
+/* Subtle grid for Interactive AI Map */
+.atlas-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(15, 118, 110, 0.15) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.dark .atlas-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(245, 158, 11, 0.13) 1px, transparent 0);
+}
+
+.atlas-green-ambient {
+  background:
+    radial-gradient(ellipse 48% 44% at 8% 8%, rgba(217, 119, 6, 0.08), transparent 72%),
+    radial-gradient(ellipse 52% 46% at 94% 88%, rgba(15, 118, 110, 0.10), transparent 74%),
+    linear-gradient(180deg, #ffffff 0%, #f7f7f4 100%);
+}
+
+.dark .atlas-green-ambient {
+  background:
+    radial-gradient(ellipse 52% 44% at 10% 10%, rgba(245, 158, 11, 0.12), transparent 70%),
+    radial-gradient(ellipse 48% 42% at 90% 85%, rgba(13, 148, 136, 0.15), transparent 72%),
+    linear-gradient(180deg, #070a0d 0%, #0d1216 100%);
+}
+
+/* Smooth flowing line dash animation for map connectors */
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.atlas-flow-line {
+  stroke-dasharray: 6 6;
+  animation: flowDash 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 119, 6, 0.34);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 6, 0.6);
+}

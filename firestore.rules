@@ -1,0 +1,161 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'ferdousrayhanofficial@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprint: Showcase ---
+    function isValidPromptEntry(item) {
+      return item is map
+        && item.keys().hasAll(['stepLabel', 'toolName', 'toolUrl', 'promptText', 'usageGuide'])
+        && item.keys().hasOnly(['stepLabel', 'toolName', 'toolUrl', 'promptText', 'usageGuide'])
+        && item.stepLabel is string && item.stepLabel.size() >= 1 && item.stepLabel.size() <= 100
+        && item.toolName is string && item.toolName.size() >= 1 && item.toolName.size() <= 80
+        && item.toolUrl is string && item.toolUrl.size() <= 300 && item.toolUrl.matches('^(|https://.*)$')
+        && item.promptText is string && item.promptText.size() >= 1 && item.promptText.size() <= 3000
+        && item.usageGuide is string && item.usageGuide.size() <= 1500;
+    }
+
+    function isValidShowcase(data) {
+      return data.keys().hasAll([
+        'title',
+        'summary',
+        'category',
+        'videoUrl',
+        'thumbnailUrl',
+        'toolsUsed',
+        'prompts',
+        'researchNotes',
+        'isPublished',
+        'authorId',
+        'authorName',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'title',
+        'summary',
+        'category',
+        'videoUrl',
+        'thumbnailUrl',
+        'toolsUsed',
+        'prompts',
+        'researchNotes',
+        'isPublished',
+        'authorId',
+        'authorName',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+      && data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 600
+      && data.category is string && data.category in [
+        'video-generation',
+        'viral-reels',
+        'cinematic-ad',
+        'image-art',
+        'audio-music',
+        'research-vault'
+      ]
+      && data.videoUrl is string && data.videoUrl.size() <= 500 && data.videoUrl.matches('^(|https://.*)$')
+      && data.thumbnailUrl is string && data.thumbnailUrl.size() <= 500 && data.thumbnailUrl.matches('^(|https://.*|/assets/.*)$')
+      && data.toolsUsed is list && data.toolsUsed.size() >= 1 && data.toolsUsed.size() <= 12 && data.toolsUsed[0] is string && data.toolsUsed[0].size() <= 60
+      && data.prompts is list && data.prompts.size() >= 1 && data.prompts.size() <= 15 && isValidPromptEntry(data.prompts[0])
+      && data.researchNotes is string && data.researchNotes.size() <= 4000
+      && data.isPublished is bool
+      && data.authorId is string && isValidId(data.authorId) && data.authorId == request.auth.uid
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /showcases/{showcaseId} ---
+    match /showcases/{showcaseId} {
+      // Single-document read: allows clean non-existent lookup, public published docs, or admin
+      allow get: if isValidId(showcaseId) && (
+        resource == null || existing().isPublished == true || isAdmin()
+      );
+
+      // List query: enforces published filter on rule side without get()/exists() cost explosion
+      allow list: if existing().isPublished == true || isBootstrappedAdmin();
+
+      // Create: verified admin only, valid ID, strict blueprint, server timestamps
+      allow create: if isVerifiedUser()
+        && isValidId(showcaseId)
+        && isValidShowcase(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      // Update: validation blueprint first, action-based allowlist, immutable authorId/createdAt, server updatedAt
+      allow update: if isVerifiedUser()
+        && isValidId(showcaseId)
+        && isValidShowcase(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'summary',
+          'category',
+          'videoUrl',
+          'thumbnailUrl',
+          'toolsUsed',
+          'prompts',
+          'researchNotes',
+          'isPublished',
+          'authorName',
+          'updatedAt'
+        ])
+        && isAdmin();
+
+      // Delete: verified admin only with valid ID
+      allow delete: if isVerifiedUser() && isValidId(showcaseId) && isAdmin();
+    }
+
+    // --- Collection: /admins/{adminId} ---
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // --- Startup connectivity check document (/test/connection) ---
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "Showcase": {
+      "title": "Showcase",
+      "description": "A published video, prompt library entry, and step-by-step usage guide created by Rayhan AI Studio.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Title of the video showcase or research entry."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600,
+          "description": "Short overview explaining what this video or research achieves."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "video-generation",
+            "viral-reels",
+            "cinematic-ad",
+            "image-art",
+            "audio-music",
+            "research-vault"
+          ],
+          "description": "Showcase category."
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^(|https://.*)$",
+          "description": "Optional YouTube, Facebook, Google Drive, Vimeo, or direct MP4 HTTPS URL."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^(|https://.*|/assets/.*)$",
+          "description": "Optional poster thumbnail HTTPS URL or local asset path."
+        },
+        "toolsUsed": {
+          "type": "array",
+          "description": "Bounded list of AI tools used (1 to 12 tool names)."
+        },
+        "prompts": {
+          "type": "array",
+          "description": "Bounded list of step-by-step prompt entries (1 to 15 steps) with toolName, promptText, and usageGuide."
+        },
+        "researchNotes": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Creator research notes, settings, and takeaways."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the showcase is publicly visible via direct share links."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the creator who created this entry."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "category",
+        "videoUrl",
+        "thumbnailUrl",
+        "toolsUsed",
+        "prompts",
+        "researchNotes",
+        "isPublished",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only admin roster document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 16
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/showcases/{showcaseId}": {
+      "schema": { "$ref": "#/entities/Showcase" },
+      "description": "Publicly readable published showcases with direct shareable URLs; strictly admin-only create, update, and delete."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin UID registry; strictly read-own and write-denied from client SDK."
+    }
+  }
+}

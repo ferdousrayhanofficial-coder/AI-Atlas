@@ -1,0 +1,8 @@
+{
+  "name": "Remix AI ATLAS — The World of Artificial Intelligence",
+  "description": "AI ATLAS — কৃত্রিম বুদ্ধিমত্তার পুরো জগতের একটি ইন্টার‌্যাকটিভ জ্ঞান-মানচিত্র ও শেখার প্ল্যাটফর্ম। Explore AI capabilities, industries, specialized fields, content creation tracks, and practical step-by-step AI workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
