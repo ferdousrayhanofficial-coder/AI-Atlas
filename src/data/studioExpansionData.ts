@@ -1,4 +1,6 @@
 export const FACEBOOK_PAGE_URL = 'https://www.facebook.com/61571396045260';
+export const YOUTUBE_CHANNEL_SUBSCRIBE_URL =
+  'https://www.youtube.com/@Rayhanaistudio?sub_confirmation=1';
 export const FACEBOOK_MESSENGER_URL = 'https://m.me/61571396045260';
 export const PDF_UNLOCK_STORAGE_KEY = 'rayhan_pdf_unlocked_v1';
 

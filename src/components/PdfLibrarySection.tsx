@@ -21,6 +21,7 @@ import {
   PDF_GUIDES,
   PDF_UNLOCK_STORAGE_KEY,
   WEEKLY_AI_NEWS,
+  YOUTUBE_CHANNEL_SUBSCRIBE_URL,
   buildAddPdfPrompt,
   buildPdfDeepLink,
 } from '../data/studioExpansionData';
@@ -569,7 +570,7 @@ export function PdfLibrarySection({
                   id="follow-gate-title"
                   className="text-lg sm:text-xl font-extrabold text-white leading-snug"
                 >
-                  এই গাইডটি পেতে প্রথমে Rayhan AI Studio পেজটি ফলো করুন 🙏
+                  এই গাইডটি পেতে প্রথমে Rayhan AI Studio পেজটি ফলো করুন আর YouTube চ্যানেলটি সাবস্ক্রাইব করুন 🙏
                 </h3>
               </div>
               <button
@@ -606,6 +607,23 @@ export function PdfLibrarySection({
                   <ExternalLink className="w-4 h-4 shrink-0" />
                 </a>
 
+                <a
+                  href={YOUTUBE_CHANNEL_SUBSCRIBE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#FF0000] hover:bg-[#DC0000] text-white font-extrabold text-sm sm:text-base shadow-md transition-colors"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="w-5 h-5 shrink-0 fill-current"
+                  >
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                  <span>SUBSCRIBE — Rayhan AI Studio (YouTube)</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+
                 <button
                   type="button"
                   onClick={handleConfirmFollowed}
@@ -617,7 +635,7 @@ export function PdfLibrarySection({
               </div>
 
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                সৎ কথা: আপনি সত্যিই ফলো করেছেন কি না তা ফেসবুক ওয়েবসাইটকে জানায় না — তাই উপরের FOLLOW বাটনে পেজটি ফলো করে &ldquo;আমি ফলো করেছি&rdquo; চাপলেই একসাথে ৫টি PDF গাইডের Google Drive ডাউনলোড খুলে যাবে।
+                সৎ কথা: আপনি সত্যিই ফলো/সাবস্ক্রাইব করেছেন কি না তা ফেসবুক বা ইউটিউব ওয়েবসাইটকে জানায় না — তাই উপরের FOLLOW বোতামে গিয়ে ফলো করে আর SUBSCRIBE বোতামে গিয়ে সাবস্ক্রাইব করে &apos;আমি ফলো করেছি&apos; চাপলেই এখান থেকে PDF গাইডের Google Drive ডাউনলোড খুলে যাবে।
               </p>
             </div>
           </div>
