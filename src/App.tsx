@@ -632,11 +632,7 @@ function StudioAppInner() {
         bookmarkCount={bookmarks.length}
         onOpenBookmarks={() => setBookmarksOpen(true)}
         onOpenChat={() => setChatOpen(true)}
-        onOpenShareQR={() => setShareQrOpen(true)}
         isAdmin={isAdmin}
-        isSignedIn={Boolean(user)}
-        authBusy={authBusy}
-        onAdminSignIn={handleAdminSignIn}
         onSignOut={handleSignOut}
         onOpenAddPdf={openAddPdfModal}
         onOpenAddPrompt={openAddPromptModal}
@@ -678,29 +674,6 @@ function StudioAppInner() {
                 <span>{lang === 'bn' ? 'লগআউট' : 'Sign Out'}</span>
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Helpful account notice if signed in with a non-admin email */}
-      {user && !isAdmin && (
-        <div className="bg-amber-950/90 border-b border-amber-500/35 text-amber-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span>
-              {lang === 'bn'
-                ? `আপনি ${user.email} দিয়ে লগইন আছেন। PDF বা প্রম্পট যোগ করতে অ্যাডমিন ইমেইল (ferdousrayhanofficial@gmail.com) দিয়ে লগইন করুন।`
-                : `Signed in as ${user.email}. Sign in with the admin email (ferdousrayhanofficial@gmail.com) to add PDFs or prompts.`}
-            </span>
-            <button
-              type="button"
-              onClick={async () => {
-                await handleSignOut();
-                await handleAdminSignIn();
-              }}
-              className="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold cursor-pointer shrink-0"
-            >
-              {lang === 'bn' ? 'অ্যাকাউন্ট বদলান' : 'Switch Account'}
-            </button>
           </div>
         </div>
       )}

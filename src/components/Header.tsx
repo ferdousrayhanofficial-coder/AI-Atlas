@@ -12,7 +12,6 @@ import {
   MessageSquare,
   Moon,
   Plus,
-  QrCode,
   Scale,
   ShieldCheck,
   Sun,
@@ -36,11 +35,7 @@ interface HeaderProps {
   bookmarkCount: number;
   onOpenBookmarks: () => void;
   onOpenChat: () => void;
-  onOpenShareQR?: () => void;
   isAdmin?: boolean;
-  isSignedIn?: boolean;
-  authBusy?: boolean;
-  onAdminSignIn?: () => void;
   onSignOut?: () => void;
   onOpenAddPdf?: () => void;
   onOpenAddPrompt?: () => void;
@@ -58,11 +53,7 @@ export function Header({
   bookmarkCount,
   onOpenBookmarks,
   onOpenChat,
-  onOpenShareQR,
   isAdmin = false,
-  isSignedIn = false,
-  authBusy = false,
-  onAdminSignIn,
   onSignOut,
   onOpenAddPdf,
   onOpenAddPrompt,
@@ -329,18 +320,6 @@ export function Header({
             )}
           </button>
 
-          {onOpenShareQR && (
-            <button
-              type="button"
-              onClick={onOpenShareQR}
-              aria-label={lang === 'bn' ? 'QR কোড ও শেয়ার লিংক' : 'QR Code & Share URL'}
-              title={lang === 'bn' ? 'QR কোড ও শেয়ার লিংক' : 'QR Code & Share URL'}
-              className="hidden sm:inline-flex p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
-            >
-              <QrCode className="w-4.5 h-4.5 text-amber-600 dark:text-amber-400" />
-            </button>
-          )}
-
           <button
             type="button"
             onClick={onOpenBookmarks}
@@ -507,22 +486,6 @@ export function Header({
                     <span>{lang === 'bn' ? 'অ্যাডমিন লগআউট' : 'Admin Sign Out'}</span>
                   </button>
                 )}
-              </div>
-            )}
-
-            {onOpenShareQR && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenShareQR();
-                  }}
-                  className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl text-sm font-bold border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors cursor-pointer"
-                >
-                  <QrCode className="w-4 h-4 shrink-0" />
-                  <span>{lang === 'bn' ? 'QR কোড ও শেয়ার লিংক' : 'QR Code & Share URL'}</span>
-                </button>
               </div>
             )}
 
