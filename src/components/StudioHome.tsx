@@ -111,6 +111,11 @@ export function StudioHome({
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.15] text-white">
+              <span className="block text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-amber-300/95 mb-2.5">
+                {lang === 'bn'
+                  ? 'Rayhan AI Studio · অফিশিয়াল ওয়েবসাইট'
+                  : 'Rayhan AI Studio · Official Website'}
+              </span>
               {lang === 'bn' ? (
                 <>
                   সব সেরা{' '}

@@ -42,8 +42,8 @@ export const APP_PAGES: PageMeta[] = [
     path: '/',
     nav_bn: 'হোম',
     nav_en: 'Home',
-    title_bn: 'Rayhan AI Studio – AI ডিরেক্টরি, PDF গাইড ও প্রম্পট লাইব্রেরি',
-    title_en: 'Rayhan AI Studio – AI Tools Directory, PDF Guides & Prompts',
+    title_bn: 'Rayhan AI Studio – অফিশিয়াল ওয়েবসাইট | AI ডিরেক্টরি ও PDF গাইড',
+    title_en: 'Rayhan AI Studio – Official Website | AI Tools, PDF & Prompts',
     accentHex: '#F59E0B',
   },
   {
