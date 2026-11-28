@@ -5,9 +5,19 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { collection, onSnapshot, query, where, type Timestamp } from 'firebase/firestore';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  query,
+  where,
+  type Timestamp,
+} from 'firebase/firestore';
 import { AnimatePresence, motion } from 'motion/react';
-import { LayoutGrid, Network } from 'lucide-react';
+import { FilePlus2, LayoutGrid, LogOut, Network, Plus, ShieldCheck } from 'lucide-react';
+import { AdminPdfModal } from './components/AdminPdfModal';
+import { AdminUploadModal } from './components/AdminUploadModal';
 import { AiChatDrawer } from './components/AiChatDrawer';
 import { AiDirectoryPage } from './components/AiDirectoryPage';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
@@ -20,15 +30,14 @@ import { GlossaryRoadmapSection } from './components/GlossaryRoadmapSection';
 import { Header } from './components/Header';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PromptLibraryPage } from './components/PromptLibraryPage';
+import { ShareQRModal } from './components/ShareQRModal';
 import { StudioHome } from './components/StudioHome';
 import { ToolCourseModal } from './components/ToolCourseModal';
 import { VideoMasteryPage } from './components/VideoMasteryPage';
 import { DIVISION_META, getCategoryById, getFeatureById } from './data';
 import { STARTER_SHOWCASES } from './data/starterShowcases';
-import {
-  parsePdfDeepLinkSlug,
-  type PdfGuideSlug,
-} from './data/studioExpansionData';
+import { PDF_GUIDES, parsePdfDeepLinkSlug } from './data/studioExpansionData';
+import type { LivePdfGuideItem } from './utils/pdfGuideValidation';
 import {
   getCategoryMeta,
   type StudioAiTool,
@@ -74,7 +83,12 @@ function StudioAppInner() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   // True Multi-Page Routing + Direct /p/:slug Share Link & ?pdf=:slug Deep-Link State
-  const initialPdfDeepLink = useMemo(() => parsePdfDeepLinkSlug(window.location.search), []);
+  const initialPdfDeepLink = useMemo(() => {
+    const starterSlug = parsePdfDeepLinkSlug(window.location.search);
+    if (starterSlug) return starterSlug;
+    const raw = new URLSearchParams(window.location.search).get('pdf')?.trim() ?? '';
+    return /^[a-zA-Z0-9_-]{1,128}$/.test(raw) ? raw : null;
+  }, []);
   const initialRoute = useMemo(() => parseFullRoute(window.location.pathname), []);
   const [activePage, setActivePage] = useState<AppPageId>(
     initialPdfDeepLink ? 'home' : initialRoute.page
@@ -82,7 +96,7 @@ function StudioAppInner() {
   const [activeShowcaseId, setActiveShowcaseId] = useState<string | null>(
     initialPdfDeepLink ? null : initialRoute.showcaseId
   );
-  const [deepLinkPdfSlug, setDeepLinkPdfSlug] = useState<PdfGuideSlug | null>(initialPdfDeepLink);
+  const [deepLinkPdfSlug, setDeepLinkPdfSlug] = useState<string | null>(initialPdfDeepLink);
 
   // Directory view (/tools, /tools/video, /tools/image, /tools/free, /tools/compare) & Guide Modal
   const [directoryView, setDirectoryView] = useState<DirectoryViewId>(() =>
@@ -90,12 +104,18 @@ function StudioAppInner() {
   );
   const [selectedCourseTool, setSelectedCourseTool] = useState<StudioAiTool | null>(null);
 
-  // Firebase Auth & Firestore Live Showcases State
+  // Firebase Auth & Firestore Live Showcases + PDF Guides State
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [firestoreShowcases, setFirestoreShowcases] = useState<ShowcaseItem[]>([]);
+  const [firestorePdfGuides, setFirestorePdfGuides] = useState<LivePdfGuideItem[]>([]);
   const [showcasesLoading, setShowcasesLoading] = useState(true);
+
+  // Global Admin Studio Modals (accessible from ANY page on mobile & desktop)
+  const [globalPromptModalOpen, setGlobalPromptModalOpen] = useState(false);
+  const [adminPdfModalOpen, setAdminPdfModalOpen] = useState(false);
+  const [editingPdfGuide, setEditingPdfGuide] = useState<LivePdfGuideItem | null>(null);
 
   const isAdmin = useMemo(
     () => Boolean(user && isAdminEmail(user.email, user.emailVerified)),
@@ -114,9 +134,10 @@ function StudioAppInner() {
   const [selectedCategory, setSelectedCategory] = useState<AtlasCategory | null>(null);
   const [selectedFeature, setSelectedFeature] = useState<FeatureDetail | null>(null);
 
-  // AI Guide Chatbot Drawer
+  // AI Guide Chatbot & Share QR Modals
   const [chatOpen, setChatOpen] = useState(false);
   const [chatContext, setChatContext] = useState<string | null>(null);
+  const [shareQrOpen, setShareQrOpen] = useState(false);
 
   // Bookmarks & Recent
   const [bookmarksOpen, setBookmarksOpen] = useState(false);
@@ -185,6 +206,49 @@ function StudioAppInner() {
     return () => unsub();
   }, [authReady, isAdmin]);
 
+  // Live Firestore PDF Guides Subscription
+  useEffect(() => {
+    if (!authReady) return;
+    const colRef = collection(db, 'pdfGuides');
+    const q = isAdmin ? query(colRef) : query(colRef, where('isPublished', '==', true));
+
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        const docs: LivePdfGuideItem[] = snap.docs.map((docSnap) => {
+          const data = docSnap.data();
+          const createdTs = data.createdAt as Timestamp | undefined;
+          const updatedTs = data.updatedAt as Timestamp | undefined;
+          return {
+            slug: docSnap.id,
+            title_bn: String(data.title_bn ?? ''),
+            summary_bn: String(data.summary_bn ?? ''),
+            modelTag: String(data.modelTag ?? 'AI Guide'),
+            keyword: String(data.keyword ?? ''),
+            driveUrl: String(data.driveUrl ?? ''),
+            isPublished: Boolean(data.isPublished),
+            authorId: String(data.authorId ?? ''),
+            authorName: String(data.authorName ?? 'Rayhan AI Studio'),
+            createdAtMs: createdTs?.toMillis ? createdTs.toMillis() : Date.now(),
+            updatedAtMs: updatedTs?.toMillis ? updatedTs.toMillis() : Date.now(),
+            isStarterGuide: false,
+          };
+        });
+        docs.sort((a, b) => (b.createdAtMs ?? 0) - (a.createdAtMs ?? 0));
+        setFirestorePdfGuides(docs);
+      },
+      (err) => {
+        try {
+          handleFirestoreError(err, OperationType.LIST, 'pdfGuides');
+        } catch {
+          // Non-fatal fallback: starter PDF guides remain visible if offline
+        }
+      }
+    );
+
+    return () => unsub();
+  }, [authReady, isAdmin]);
+
   // Merge Firestore live showcases + starter showcase blueprints (deduped by slug)
   const allShowcases = useMemo(() => {
     const seen = new Set<string>();
@@ -204,6 +268,29 @@ function StudioAppInner() {
     return combined;
   }, [firestoreShowcases]);
 
+  // Merge Firestore live PDF guides (newest first) + starter PDF guides
+  const allPdfGuides = useMemo<LivePdfGuideItem[]>(() => {
+    const seen = new Set<string>();
+    const combined: LivePdfGuideItem[] = [];
+    for (const g of firestorePdfGuides) {
+      if (!seen.has(g.slug)) {
+        seen.add(g.slug);
+        combined.push(g);
+      }
+    }
+    for (const starter of PDF_GUIDES) {
+      if (!seen.has(starter.slug)) {
+        seen.add(starter.slug);
+        combined.push({
+          ...starter,
+          isPublished: true,
+          isStarterGuide: true,
+        });
+      }
+    }
+    return combined;
+  }, [firestorePdfGuides]);
+
   // Sync Tailwind dark class on <html>
   useEffect(() => {
     const root = document.documentElement;
@@ -214,37 +301,49 @@ function StudioAppInner() {
     }
   }, [theme]);
 
-  // Sync html lang and document title with active page, category view, or active showcase
+  // Sync html lang, document title, canonical URL, and OpenGraph tags with active route
   useEffect(() => {
     document.documentElement.lang = lang;
+
+    let resolvedTitle = '';
     if (activePage === 'library' && activeShowcaseId) {
       const found = allShowcases.find((s) => s.id === activeShowcaseId);
       if (found) {
-        document.title = `${found.title} — Rayhan AI Studio`;
-        return;
+        resolvedTitle = `${found.title} – Rayhan AI Studio`;
       }
     }
-    if (activePage === 'tools' && directoryView !== 'hub') {
+    if (!resolvedTitle && activePage === 'tools' && directoryView !== 'hub') {
       if (directoryView === 'free') {
-        document.title =
+        resolvedTitle =
           lang === 'bn'
-            ? 'সম্পূর্ণ ফ্রি AI টুলস — Rayhan AI Studio'
-            : 'Free AI Tools — Rayhan AI Studio';
-        return;
-      }
-      if (directoryView === 'compare') {
-        document.title =
+            ? 'সম্পূর্ণ ফ্রি AI টুলস – Rayhan AI Studio'
+            : 'Free AI Tools – Rayhan AI Studio';
+      } else if (directoryView === 'compare') {
+        resolvedTitle =
           lang === 'bn'
-            ? 'কোন কাজে কোন টুল সেরা — Rayhan AI Studio'
-            : 'AI Tool Comparison — Rayhan AI Studio';
-        return;
+            ? 'কোন কাজে কোন টুল সেরা – Rayhan AI Studio'
+            : 'AI Tool Comparison – Rayhan AI Studio';
+      } else {
+        const cat = getCategoryMeta(directoryView);
+        resolvedTitle = `${lang === 'bn' ? cat.title_bn : cat.title_en} – Rayhan AI Studio`;
       }
-      const cat = getCategoryMeta(directoryView);
-      document.title = `${lang === 'bn' ? cat.title_bn : cat.title_en} — Rayhan AI Studio`;
-      return;
     }
-    const meta = getPageMeta(activePage);
-    document.title = lang === 'bn' ? meta.title_bn : meta.title_en;
+    if (!resolvedTitle) {
+      const meta = getPageMeta(activePage);
+      resolvedTitle = lang === 'bn' ? meta.title_bn : meta.title_en;
+    }
+
+    document.title = resolvedTitle;
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.href = canonicalUrl;
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = canonicalUrl;
+
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = resolvedTitle;
   }, [lang, activePage, activeShowcaseId, directoryView, allShowcases]);
 
   // Listen for browser Back/Forward navigation
@@ -338,6 +437,36 @@ function StudioAppInner() {
     } catch (err) {
       console.error('Sign out failed:', err);
     }
+  }, []);
+
+  const handleDeletePdfGuide = useCallback(
+    async (guide: LivePdfGuideItem) => {
+      if (!isAdmin || guide.isStarterGuide) return;
+      try {
+        await deleteDoc(doc(db, 'pdfGuides', guide.slug));
+      } catch (err) {
+        try {
+          handleFirestoreError(err, OperationType.DELETE, `pdfGuides/${guide.slug}`);
+        } catch {
+          // Handled safely
+        }
+      }
+    },
+    [isAdmin]
+  );
+
+  const openAddPdfModal = useCallback(() => {
+    setEditingPdfGuide(null);
+    setAdminPdfModalOpen(true);
+  }, []);
+
+  const openEditPdfModal = useCallback((guide: LivePdfGuideItem) => {
+    setEditingPdfGuide(guide);
+    setAdminPdfModalOpen(true);
+  }, []);
+
+  const openAddPromptModal = useCallback(() => {
+    setGlobalPromptModalOpen(true);
   }, []);
 
   const bookmarkedIds = useMemo(() => new Set(bookmarks.map((b) => b.id)), [bookmarks]);
@@ -467,11 +596,78 @@ function StudioAppInner() {
         bookmarkCount={bookmarks.length}
         onOpenBookmarks={() => setBookmarksOpen(true)}
         onOpenChat={() => setChatOpen(true)}
+        onOpenShareQR={() => setShareQrOpen(true)}
         isAdmin={isAdmin}
         isSignedIn={Boolean(user)}
         authBusy={authBusy}
         onAdminSignIn={handleAdminSignIn}
+        onSignOut={handleSignOut}
+        onOpenAddPdf={openAddPdfModal}
+        onOpenAddPrompt={openAddPromptModal}
       />
+
+      {/* Always-Visible Admin Quick-Action Bar (Mobile + Desktop) right after Sign-In */}
+      {isAdmin && (
+        <div className="bg-[#070A0D] border-b border-teal-500/35 text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold text-teal-300">
+              <ShieldCheck className="w-4 h-4 text-teal-400 shrink-0" />
+              <span>
+                {lang === 'bn' ? 'অ্যাডমিন স্টুডিও চালু আছে' : 'Admin Studio Active'}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={openAddPdfModal}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-extrabold cursor-pointer transition-colors"
+              >
+                <FilePlus2 className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? '+ PDF যোগ করুন' : '+ Add PDF'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={openAddPromptModal}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? '+ প্রম্পট যোগ করুন' : '+ Add Prompt'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/15 hover:border-amber-400/50 text-xs font-bold text-slate-300 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'লগআউট' : 'Sign Out'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Helpful account notice if signed in with a non-admin email */}
+      {user && !isAdmin && (
+        <div className="bg-amber-950/90 border-b border-amber-500/35 text-amber-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span>
+              {lang === 'bn'
+                ? `আপনি ${user.email} দিয়ে লগইন আছেন। PDF বা প্রম্পট যোগ করতে অ্যাডমিন ইমেইল (ferdousrayhanofficial@gmail.com) দিয়ে লগইন করুন।`
+                : `Signed in as ${user.email}. Sign in with the admin email (ferdousrayhanofficial@gmail.com) to add PDFs or prompts.`}
+            </span>
+            <button
+              type="button"
+              onClick={async () => {
+                await handleSignOut();
+                await handleAdminSignIn();
+              }}
+              className="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold cursor-pointer shrink-0"
+            >
+              {lang === 'bn' ? 'অ্যাকাউন্ট বদলান' : 'Switch Account'}
+            </button>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
@@ -490,6 +686,7 @@ function StudioAppInner() {
                 onSelectCategoryInDirectory={handleSelectCategoryInDirectory}
                 onOpenToolCourse={(tool) => setSelectedCourseTool(tool)}
                 showcases={allShowcases}
+                pdfGuides={allPdfGuides}
                 deepLinkPdfSlug={deepLinkPdfSlug}
                 onConsumeDeepLink={() => setDeepLinkPdfSlug(null)}
                 onJumpToPdfGuide={(slug) => {
@@ -499,6 +696,11 @@ function StudioAppInner() {
                   }
                   setDeepLinkPdfSlug(slug);
                 }}
+                isAdmin={isAdmin}
+                onOpenAddPdf={openAddPdfModal}
+                onEditPdf={openEditPdfModal}
+                onDeletePdf={handleDeletePdfGuide}
+                onOpenAddPrompt={openAddPromptModal}
               />
             )}
 
@@ -609,6 +811,7 @@ function StudioAppInner() {
         lang={lang}
         onNavigatePage={(p) => navigateToPage(p, null)}
         onOpenChat={() => setChatOpen(true)}
+        onOpenShareQR={() => setShareQrOpen(true)}
         showAboutBanner={activePage === 'home'}
       />
 
@@ -656,6 +859,54 @@ function StudioAppInner() {
         onClose={() => setChatOpen(false)}
         contextTopic={chatContext}
         onClearContext={() => setChatContext(null)}
+      />
+
+      {/* Global Admin Modals (Add/Edit PDF Guide & Add Prompt Blueprint from ANY page) */}
+      {isAdmin && user && (
+        <>
+          <AdminPdfModal
+            key={editingPdfGuide?.slug ?? 'new-pdf-guide'}
+            isOpen={adminPdfModalOpen}
+            lang={lang}
+            authorId={user.uid}
+            authorName={user.displayName || 'Rayhan AI Studio'}
+            editingGuide={editingPdfGuide}
+            onClose={() => {
+              setAdminPdfModalOpen(false);
+              setEditingPdfGuide(null);
+            }}
+            onSaved={(savedSlug) => {
+              setAdminPdfModalOpen(false);
+              setEditingPdfGuide(null);
+              navigateToPage('home');
+              setDeepLinkPdfSlug(savedSlug);
+              window.setTimeout(() => {
+                const card = document.getElementById(`pdf-card-${savedSlug}`);
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }, 160);
+            }}
+          />
+          <AdminUploadModal
+            key="global-admin-prompt-create"
+            isOpen={globalPromptModalOpen}
+            lang={lang}
+            authorId={user.uid}
+            authorName={user.displayName || 'Rayhan AI Studio'}
+            editingItem={null}
+            onClose={() => setGlobalPromptModalOpen(false)}
+            onSaved={(savedSlug) => {
+              setGlobalPromptModalOpen(false);
+              navigateToPage('library', savedSlug);
+            }}
+          />
+        </>
+      )}
+
+      {/* Website QR Code & Direct Share URL Modal */}
+      <ShareQRModal
+        lang={lang}
+        isOpen={shareQrOpen}
+        onClose={() => setShareQrOpen(false)}
       />
 
       {/* PWA Offline Status Banner */}

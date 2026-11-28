@@ -8,6 +8,7 @@ import {
   FolderHeart,
   Network,
   Newspaper,
+  Plus,
   Search,
   Sparkles,
   Wand2,
@@ -24,10 +25,8 @@ import { AI_VIDEO_PIPELINE_STEPS } from '../data/videoCourseData';
 import type { Language } from '../data/types';
 import type { AppPageId } from '../utils/router';
 import type { ShowcaseItem } from '../utils/showcaseValidation';
-import {
-  FACEBOOK_PAGE_URL,
-  type PdfGuideSlug,
-} from '../data/studioExpansionData';
+import type { LivePdfGuideItem } from '../utils/pdfGuideValidation';
+import { FACEBOOK_PAGE_URL } from '../data/studioExpansionData';
 import { PdfLibrarySection } from './PdfLibrarySection';
 import { ToolLogoBadge, CategoryIcon } from './ToolLogoBadge';
 import { TutorialRequestSection } from './TutorialRequestSection';
@@ -38,9 +37,15 @@ interface StudioHomeProps {
   onSelectCategoryInDirectory: (catId: StudioCategoryId) => void;
   onOpenToolCourse: (tool: StudioAiTool) => void;
   showcases: ShowcaseItem[];
-  deepLinkPdfSlug: PdfGuideSlug | null;
+  pdfGuides: LivePdfGuideItem[];
+  deepLinkPdfSlug: string | null;
   onConsumeDeepLink: () => void;
-  onJumpToPdfGuide: (slug: PdfGuideSlug) => void;
+  onJumpToPdfGuide: (slug: string) => void;
+  isAdmin?: boolean;
+  onOpenAddPdf?: () => void;
+  onEditPdf?: (guide: LivePdfGuideItem) => void;
+  onDeletePdf?: (guide: LivePdfGuideItem) => void;
+  onOpenAddPrompt?: () => void;
 }
 
 export function StudioHome({
@@ -49,9 +54,15 @@ export function StudioHome({
   onSelectCategoryInDirectory,
   onOpenToolCourse,
   showcases,
+  pdfGuides,
   deepLinkPdfSlug,
   onConsumeDeepLink,
   onJumpToPdfGuide,
+  isAdmin = false,
+  onOpenAddPdf,
+  onEditPdf,
+  onDeletePdf,
+  onOpenAddPrompt,
 }: StudioHomeProps) {
   const [heroQuery, setHeroQuery] = useState('');
 
@@ -525,14 +536,26 @@ export function StudioHome({
                   : 'AI Workflows & 1-Click Copy Prompts'}
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigatePage('library')}
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer self-start sm:self-auto"
-            >
-              <span>{lang === 'bn' ? 'সব প্রম্পট দেখুন' : 'Open Prompt Library'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+              {isAdmin && onOpenAddPrompt && (
+                <button
+                  type="button"
+                  onClick={onOpenAddPrompt}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>{lang === 'bn' ? 'প্রম্পট যোগ করুন' : 'Add Prompt'}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => onNavigatePage('library')}
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 dark:text-amber-400 hover:underline cursor-pointer"
+              >
+                <span>{lang === 'bn' ? 'সব প্রম্পট দেখুন' : 'Open Prompt Library'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -624,11 +647,16 @@ export function StudioHome({
         </div>
       </section>
 
-      {/* 5. PDF LIBRARY (5 GUIDES + FOLLOW-GATE + COPY LINK + ADMIN HELPER) & WEEKLY AI NEWS */}
+      {/* 5. PDF LIBRARY (LIVE FIRESTORE + STARTER GUIDES + ADMIN ADD/EDIT/DELETE) & WEEKLY AI NEWS */}
       <PdfLibrarySection
         lang={lang}
+        pdfGuides={pdfGuides}
         deepLinkPdfSlug={deepLinkPdfSlug}
         onConsumeDeepLink={onConsumeDeepLink}
+        isAdmin={isAdmin}
+        onOpenAddPdf={onOpenAddPdf}
+        onEditPdf={onEditPdf}
+        onDeletePdf={onDeletePdf}
       />
 
       {/* 6. STANDALONE "টিউটোরিয়াল চাই?" REQUEST BOX (SUCCESS STORIES REMOVED) */}

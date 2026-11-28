@@ -102,6 +102,43 @@ service cloud.firestore {
       && data.updatedAt is timestamp;
     }
 
+    // --- Entity Validation Blueprint: PdfGuide ---
+    function isValidPdfGuide(data) {
+      return data.keys().hasAll([
+        'title_bn',
+        'summary_bn',
+        'modelTag',
+        'keyword',
+        'driveUrl',
+        'isPublished',
+        'authorId',
+        'authorName',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'title_bn',
+        'summary_bn',
+        'modelTag',
+        'keyword',
+        'driveUrl',
+        'isPublished',
+        'authorId',
+        'authorName',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.title_bn is string && data.title_bn.size() >= 2 && data.title_bn.size() <= 160
+      && data.summary_bn is string && data.summary_bn.size() >= 2 && data.summary_bn.size() <= 600
+      && data.modelTag is string && data.modelTag.size() >= 1 && data.modelTag.size() <= 80
+      && data.keyword is string && data.keyword.size() >= 1 && data.keyword.size() <= 40
+      && data.driveUrl is string && data.driveUrl.size() >= 10 && data.driveUrl.size() <= 600 && data.driveUrl.matches('^https://.*$')
+      && data.isPublished is bool
+      && data.authorId is string && isValidId(data.authorId) && data.authorId == request.auth.uid
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
     // --- Collection: /showcases/{showcaseId} ---
     match /showcases/{showcaseId} {
       // Single-document read: allows clean non-existent lookup, public published docs, or admin
@@ -144,6 +181,47 @@ service cloud.firestore {
 
       // Delete: verified admin only with valid ID
       allow delete: if isVerifiedUser() && isValidId(showcaseId) && isAdmin();
+    }
+
+    // --- Collection: /pdfGuides/{guideId} ---
+    match /pdfGuides/{guideId} {
+      // Single-document read: allows clean non-existent lookup, public published PDFs, or admin
+      allow get: if isValidId(guideId) && (
+        resource == null || existing().isPublished == true || isAdmin()
+      );
+
+      // List query: enforces published filter without get()/exists() cost explosion
+      allow list: if existing().isPublished == true || isBootstrappedAdmin();
+
+      // Create: verified admin only, valid ID, strict PdfGuide blueprint, server timestamps
+      allow create: if isVerifiedUser()
+        && isValidId(guideId)
+        && isValidPdfGuide(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      // Update: validation blueprint first, action-based allowlist, immutable authorId/createdAt, server updatedAt
+      allow update: if isVerifiedUser()
+        && isValidId(guideId)
+        && isValidPdfGuide(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title_bn',
+          'summary_bn',
+          'modelTag',
+          'keyword',
+          'driveUrl',
+          'isPublished',
+          'authorName',
+          'updatedAt'
+        ])
+        && isAdmin();
+
+      // Delete: verified admin only with valid ID
+      allow delete: if isVerifiedUser() && isValidId(guideId) && isAdmin();
     }
 
     // --- Collection: /admins/{adminId} ---

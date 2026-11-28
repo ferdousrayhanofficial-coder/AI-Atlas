@@ -23,7 +23,7 @@ export default defineConfig(() => {
           name: 'Rayhan AI Studio',
           short_name: 'Rayhan AI',
           description:
-            'Rayhan AI Studio — প্রয়োজনীয় সব AI টুলস ডিরেক্টরি, PDF গাইড সিরিজ এবং প্রম্পট লাইব্রেরি।',
+            'Rayhan AI Studio (রায়হান এআই স্টুডিও) — সেরা AI টুলস ডিরেক্টরি, ফ্রি AI লিস্ট, PDF গাইড সিরিজ এবং প্রম্পট লাইব্রেরি।',
           start_url: '/',
           scope: '/',
           display: 'standalone',
@@ -52,10 +52,13 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

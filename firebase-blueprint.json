@@ -98,6 +98,83 @@
         "updatedAt"
       ]
     },
+    "PdfGuide": {
+      "title": "PdfGuide",
+      "description": "A downloadable PDF guide entry in the Rayhan AI Studio PDF Library, managed by the verified admin.",
+      "type": "object",
+      "properties": {
+        "title_bn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Display title of the PDF guide."
+        },
+        "summary_bn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600,
+          "description": "Short description explaining what readers learn from this PDF guide."
+        },
+        "modelTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Primary AI model or topic tag (e.g., Google Flow, Claude, Midjourney)."
+        },
+        "keyword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short uppercase keyword for social comment/DM triggers."
+        },
+        "driveUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600,
+          "pattern": "^https://.*$",
+          "description": "HTTPS download or Google Drive link for the PDF file."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether this PDF guide is visible to public visitors."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the admin who created this PDF guide."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the creator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "title_bn",
+        "summary_bn",
+        "modelTag",
+        "keyword",
+        "driveUrl",
+        "isPublished",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
     "AdminRecord": {
       "title": "AdminRecord",
       "description": "Read-only admin roster document keyed by user UID.",
@@ -116,6 +193,10 @@
     "/showcases/{showcaseId}": {
       "schema": { "$ref": "#/entities/Showcase" },
       "description": "Publicly readable published showcases with direct shareable URLs; strictly admin-only create, update, and delete."
+    },
+    "/pdfGuides/{guideId}": {
+      "schema": { "$ref": "#/entities/PdfGuide" },
+      "description": "Publicly readable published PDF guides with deep-link support; strictly verified admin-only create, update, and delete."
     },
     "/admins/{adminId}": {
       "schema": { "$ref": "#/entities/AdminRecord" },

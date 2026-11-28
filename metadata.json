@@ -1,6 +1,6 @@
 {
-  "name": "Remix AI ATLAS — The World of Artificial Intelligence",
-  "description": "AI ATLAS — কৃত্রিম বুদ্ধিমত্তার পুরো জগতের একটি ইন্টার‌্যাকটিভ জ্ঞান-মানচিত্র ও শেখার প্ল্যাটফর্ম। Explore AI capabilities, industries, specialized fields, content creation tracks, and practical step-by-step AI workflows.",
+  "name": "Rayhan AI Studio",
+  "description": "Rayhan AI Studio (রায়হান এআই স্টুডিও) — সেরা AI টুলস ডিরেক্টরি, ফ্রি AI লিস্ট, PDF গাইড সিরিজ এবং ১-ক্লিক প্রম্পট লাইব্রেরি।",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -19,6 +19,10 @@ import {
   validateShowcaseInput,
 } from './src/utils/showcaseValidation';
 import {
+  generateSafePdfSlug,
+  validatePdfGuideInput,
+} from './src/utils/pdfGuideValidation';
+import {
   AI_GLOSSARY_TERMS,
   CAPTION_TEMPLATES,
   FACEBOOK_MESSENGER_URL,
@@ -259,4 +263,29 @@ test('Rayhan AI Studio directory, courses, blueprints, and master-plan expansion
   assert.equal(LEARNING_ROADMAP_LEVELS.length, 4, 'Learning roadmap must have 4 levels');
   assert.equal(FACEBOOK_PAGE_URL, 'https://www.facebook.com/61571396045260');
   assert.equal(FACEBOOK_MESSENGER_URL, 'https://m.me/61571396045260');
+});
+
+test('PdfGuide Firestore validation accepts valid payloads and blocks malicious inputs', () => {
+  const validPdf = {
+    slug: 'free-ai-video-guide',
+    title_bn: 'ফ্রি AI ভিডিও বানানোর সম্পূর্ণ গাইড',
+    summary_bn: 'ধাপে ধাপে ফ্রি টুল দিয়ে সিনেমাটিক ভিডিও তৈরি করার বাংলা গাইড।',
+    modelTag: 'Google Flow',
+    keyword: 'FREEVIDEO',
+    driveUrl: 'https://drive.google.com/file/d/1AbCdEfGhIj/view',
+    isPublished: true,
+    authorId: 'uid_rayhan_admin',
+    authorName: 'Ferdous Rayhan',
+  };
+
+  assert.equal(validatePdfGuideInput(validPdf).valid, true);
+  assert.equal(validatePdfGuideInput({ ...validPdf, slug: '../hack' }).valid, false);
+  assert.equal(validatePdfGuideInput({ ...validPdf, title_bn: 'A' }).valid, false);
+  assert.equal(validatePdfGuideInput({ ...validPdf, title_bn: 'x'.repeat(161) }).valid, false);
+  assert.equal(validatePdfGuideInput({ ...validPdf, driveUrl: 'javascript:alert(1)' }).valid, false);
+  assert.equal(validatePdfGuideInput({ ...validPdf, driveUrl: 'http://insecure.com/a.pdf' }).valid, false);
+  assert.equal(validatePdfGuideInput({ ...validPdf, keyword: '' }).valid, false);
+
+  const generated = generateSafePdfSlug('Google Flow Guide!');
+  assert.match(generated, /^[a-zA-Z0-9_-]+$/);
 });

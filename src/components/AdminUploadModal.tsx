@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { doc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import {
   Check,
@@ -86,7 +87,7 @@ export function AdminUploadModal({
   const [savedSlug, setSavedSlug] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const handleTitleChange = (val: string) => {
     setTitle(val);
@@ -193,19 +194,29 @@ export function AdminUploadModal({
           updatedAt: serverTimestamp(),
         });
       } else {
+        const { id: _docId, ...firestoreData } = payload;
+        void _docId;
         await setDoc(docRef, {
-          ...payload,
+          ...firestoreData,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
       }
       setSavedSlug(finalSlug);
     } catch (err) {
-      handleFirestoreError(
-        err,
-        isEditing ? OperationType.UPDATE : OperationType.CREATE,
-        `showcases/${finalSlug}`
-      );
+      try {
+        handleFirestoreError(
+          err,
+          isEditing ? OperationType.UPDATE : OperationType.CREATE,
+          `showcases/${finalSlug}`
+        );
+      } catch {
+        setValidationErrors([
+          lang === 'bn'
+            ? 'প্রম্পট সেভ করতে সমস্যা হয়েছে। অনুগ্রহ করে সব ফিল্ড ও আপনার অ্যাডমিন অ্যাকাউন্ট যাচাই করে আবার চেষ্টা করুন।'
+            : 'Could not save prompt blueprint. Please verify all fields and your admin account.',
+        ]);
+      }
     } finally {
       setSaving(false);
     }
@@ -231,7 +242,7 @@ export function AdminUploadModal({
     setTimeout(() => setCopiedLink(false), 2200);
   };
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs overflow-y-auto"
       role="dialog"
@@ -579,6 +590,7 @@ export function AdminUploadModal({
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

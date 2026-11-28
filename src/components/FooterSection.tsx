@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Award, Bot, Compass, Mail, ShieldCheck, X } from 'lucide-react';
+import { Award, Bot, Compass, Mail, QrCode, ShieldCheck, X } from 'lucide-react';
 import type { Language } from '../data/types';
 import type { AppPageId } from '../utils/router';
 
@@ -8,6 +8,7 @@ interface FooterSectionProps {
   lang: Language;
   onNavigatePage: (page: AppPageId) => void;
   onOpenChat: () => void;
+  onOpenShareQR?: () => void;
   showAboutBanner?: boolean;
 }
 
@@ -17,6 +18,7 @@ export function FooterSection({
   lang,
   onNavigatePage,
   onOpenChat,
+  onOpenShareQR,
   showAboutBanner = false,
 }: FooterSectionProps) {
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
@@ -84,6 +86,16 @@ export function FooterSection({
                     <Bot className="w-3.5 h-3.5" />
                     <span>{lang === 'bn' ? 'AI গাইডের সাথে চ্যাট' : 'Chat with AI Guide'}</span>
                   </button>
+                  {onOpenShareQR && (
+                    <button
+                      type="button"
+                      onClick={onOpenShareQR}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-700 hover:bg-teal-600 text-white transition-colors cursor-pointer"
+                    >
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>{lang === 'bn' ? 'QR কোড ও লিংক' : 'QR & Share URL'}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => setInfoModal('contact')}
@@ -215,6 +227,18 @@ export function FooterSection({
                 {lang === 'bn' ? 'তথ্য ও নীতিমালা' : 'Platform & Legal'}
               </h4>
               <ul className="space-y-2 text-xs text-slate-300">
+                {onOpenShareQR && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={onOpenShareQR}
+                      className="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-bold transition-colors cursor-pointer"
+                    >
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>{lang === 'bn' ? 'QR কোড ও ওয়েবসাইট লিংক' : 'QR Code & Website URL'}</span>
+                    </button>
+                  </li>
+                )}
                 <li>
                   <button
                     type="button"

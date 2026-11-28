@@ -655,7 +655,7 @@ export function parsePdfDeepLinkSlug(search: string): PdfGuideSlug | null {
   }
 }
 
-export function buildPdfDeepLink(slug: PdfGuideSlug, origin?: string): string {
+export function buildPdfDeepLink(slug: string, origin?: string): string {
   const cleanedOrigin = (origin || '').trim().replace(/\/+$/, '');
   const usePublicFallback =
     !cleanedOrigin ||

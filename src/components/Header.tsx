@@ -3,13 +3,17 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   Bookmark,
   ChevronDown,
+  FilePlus2,
   Gift,
   Globe,
   LayoutGrid,
   LogIn,
+  LogOut,
   Menu,
   MessageSquare,
   Moon,
+  Plus,
+  QrCode,
   Scale,
   ShieldCheck,
   Sun,
@@ -34,10 +38,14 @@ interface HeaderProps {
   bookmarkCount: number;
   onOpenBookmarks: () => void;
   onOpenChat: () => void;
+  onOpenShareQR?: () => void;
   isAdmin?: boolean;
   isSignedIn?: boolean;
   authBusy?: boolean;
   onAdminSignIn?: () => void;
+  onSignOut?: () => void;
+  onOpenAddPdf?: () => void;
+  onOpenAddPrompt?: () => void;
 }
 
 export function Header({
@@ -52,10 +60,14 @@ export function Header({
   bookmarkCount,
   onOpenBookmarks,
   onOpenChat,
+  onOpenShareQR,
   isAdmin = false,
   isSignedIn = false,
   authBusy = false,
   onAdminSignIn,
+  onSignOut,
+  onOpenAddPdf,
+  onOpenAddPrompt,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopToolsMenuOpen, setDesktopToolsMenuOpen] = useState(false);
@@ -331,6 +343,18 @@ export function Header({
 
           <PWAInstallButton lang={lang} variant="header" />
 
+          {onOpenShareQR && (
+            <button
+              type="button"
+              onClick={onOpenShareQR}
+              aria-label={lang === 'bn' ? 'QR কোড ও শেয়ার লিংক' : 'QR Code & Share URL'}
+              title={lang === 'bn' ? 'QR কোড ও শেয়ার লিংক' : 'QR Code & Share URL'}
+              className="hidden sm:inline-flex p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <QrCode className="w-4.5 h-4.5 text-amber-600 dark:text-amber-400" />
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onOpenBookmarks}
@@ -450,7 +474,55 @@ export function Header({
               </div>
             </div>
 
-            {!isSignedIn && onAdminSignIn && (
+            {isAdmin ? (
+              <div className="pt-2.5 border-t border-stone-200 dark:border-white/10 space-y-2">
+                <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400 inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>{lang === 'bn' ? 'অ্যাডমিন স্টুডিও কন্ট্রোল' : 'Admin Studio Controls'}</span>
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {onOpenAddPdf && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onOpenAddPdf();
+                      }}
+                      className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-extrabold cursor-pointer"
+                    >
+                      <FilePlus2 className="w-4 h-4 shrink-0" />
+                      <span>{lang === 'bn' ? '+ PDF যোগ' : '+ Add PDF'}</span>
+                    </button>
+                  )}
+                  {onOpenAddPrompt && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onOpenAddPrompt();
+                      }}
+                      className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4 shrink-0" />
+                      <span>{lang === 'bn' ? '+ প্রম্পট যোগ' : '+ Add Prompt'}</span>
+                    </button>
+                  )}
+                </div>
+                {onSignOut && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onSignOut();
+                    }}
+                    className="flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-white/15 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>{lang === 'bn' ? 'অ্যাডমিন লগআউট' : 'Admin Sign Out'}</span>
+                  </button>
+                )}
+              </div>
+            ) : !isSignedIn && onAdminSignIn ? (
               <button
                 type="button"
                 disabled={authBusy}
@@ -463,14 +535,39 @@ export function Header({
                 <LogIn className="w-4 h-4" />
                 <span>{lang === 'bn' ? 'অ্যাডমিন লগইন' : 'Admin Login'}</span>
               </button>
-            )}
+            ) : isSignedIn && onSignOut ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onSignOut();
+                }}
+                className="flex items-center gap-2 w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+                <span>{lang === 'bn' ? 'লগআউট করুন' : 'Sign Out'}</span>
+              </button>
+            ) : null}
 
-            <div className="pt-2">
+            <div className="pt-2 space-y-2">
               <PWAInstallButton
                 lang={lang}
                 variant="drawer"
                 onAfterAction={() => setMobileOpen(false)}
               />
+              {onOpenShareQR && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenShareQR();
+                  }}
+                  className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl text-sm font-bold border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors cursor-pointer"
+                >
+                  <QrCode className="w-4 h-4 shrink-0" />
+                  <span>{lang === 'bn' ? 'QR কোড ও শেয়ার লিংক' : 'QR Code & Share URL'}</span>
+                </button>
+              )}
             </div>
 
             <div className="pt-3 mt-2 border-t border-stone-200 dark:border-white/10 flex items-center gap-2">
