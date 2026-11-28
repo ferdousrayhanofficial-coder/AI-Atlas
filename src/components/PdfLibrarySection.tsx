@@ -348,7 +348,8 @@ export function PdfLibrarySection({
             })}
           </div>
 
-          {/* QUIET ADMIN HELPER BOX AT VERY BOTTOM OF PDF LIBRARY */}
+          {/* QUIET ADMIN HELPER BOX AT VERY BOTTOM OF PDF LIBRARY (ADMIN ONLY) */}
+          {isAdmin && (
           <div className="mt-10 pt-5 border-t border-stone-200/80 dark:border-white/10">
             <div className="flex items-center justify-between gap-3">
               <button
@@ -493,6 +494,7 @@ export function PdfLibrarySection({
               </div>
             )}
           </div>
+          )}
         </div>
       </section>
 

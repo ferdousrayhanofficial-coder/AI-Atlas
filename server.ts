@@ -3,7 +3,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,6 +37,7 @@ interface ChatRequestBody {
   history?: ChatHistoryMessage[];
   messages?: ChatHistoryMessage[];
   language?: 'bn' | 'en';
+  stream?: boolean;
   contextTopic?:
     | string
     | {
@@ -55,7 +56,7 @@ function normalizeChatPayload(body: ChatRequestBody): {
   if (typeof body.message === 'string' && body.message.trim().length > 0) {
     const history = Array.isArray(body.history)
       ? body.history
-          .slice(-12)
+          .slice(-10)
           .map((m) => ({
             role: (m?.role === 'user' ? 'user' : 'model') as 'user' | 'model',
             text: (typeof m?.text === 'string' ? m.text : typeof m?.content === 'string' ? m.content : '').trim(),
@@ -69,7 +70,7 @@ function normalizeChatPayload(body: ChatRequestBody): {
   // Format 2: { messages: [{ role: 'user' | 'assistant' | 'model', content | text }] }
   if (Array.isArray(body.messages) && body.messages.length > 0) {
     const cleaned = body.messages
-      .slice(-14)
+      .slice(-12)
       .map((m) => ({
         role: (m?.role === 'user' ? 'user' : 'model') as 'user' | 'model',
         text: (typeof m?.content === 'string' ? m.content : typeof m?.text === 'string' ? m.text : '').trim(),
@@ -94,12 +95,69 @@ function normalizeChatPayload(body: ChatRequestBody): {
 function buildTopicContextText(contextTopic: ChatRequestBody['contextTopic']): string {
   if (!contextTopic) return '';
   if (typeof contextTopic === 'string' && contextTopic.trim()) {
-    return `\n\nThe student is currently exploring this topic on AI ATLAS: "${contextTopic.trim()}". Reference it naturally when helpful.`;
+    return `\n\nCurrent page/topic context: "${contextTopic.trim()}". Reference it naturally when relevant.`;
   }
   if (typeof contextTopic === 'object' && (contextTopic.titleEn || contextTopic.titleBn)) {
-    return `\n\nThe student is currently viewing this AI ATLAS topic: "${contextTopic.titleBn || ''} (${contextTopic.titleEn || ''})" in division "${contextTopic.division || ''}". Summary: ${contextTopic.summary || ''}. Reference this naturally when relevant.`;
+    return `\n\nCurrent topic: "${contextTopic.titleBn || ''} (${contextTopic.titleEn || ''})" in division "${contextTopic.division || ''}". Summary: ${contextTopic.summary || ''}.`;
   }
   return '';
+}
+
+function buildStudioSystemInstruction(lang: 'bn' | 'en', topicContext: string): string {
+  return `You are the fast, accurate built-in AI Guide for "Rayhan AI Studio (রায়হান এআই স্টুডিও)" — created by Ferdous Rayhan (ফেরদৌস রায়হান).
+
+Strict accuracy & speed rules:
+- Reply directly in ${lang === 'bn' ? 'clear, natural Bangla (keep official AI tool names and technical terms in English)' : 'clear, concise English'}. Match the user's language if they write in English or Bangla.
+- Start directly with the answer—zero filler introductions. Use short bullet points and bold tool names (**Tool**) so the user gets an instant, accurate answer in 80-180 words (expand only when asked for a full script, code, or detailed prompt).
+- Never invent fake URLs, fake features, or fake prices. If unsure about a real-time price or quota, state it honestly.
+
+Rayhan AI Studio Verified Knowledge Base:
+- Official 8-Step AI Video Pipeline: (1) Idea & Hooks: ChatGPT → (2) Deep Research: Google NotebookLM / Perplexity → (3) Natural Script: Claude AI → (4) Voiceover: ElevenLabs → (5) Storyboard/Keyframes: Google Imagen / Midjourney / FLUX / Ideogram → (6) Video Generation: Google Flow (Gemini Omni 1.2 Flash), Higgsfield AI, Kling 3.0, Runway Gen-4.5, Sora, Seedance 2.5, Wan 2.2/3.0, Hailuo, Vidu Q3 → (7) Sound Design & BGM: Claude + ElevenLabs MCP Connector & Suno AI → (8) Editing & Captions: Premiere Pro AI, CapCut AI, Gling AI, Descript, OpusClip, Submagic.
+- Top Free AI Tools to start with $0: Hailuo (daily free credits), Kling 3.0 (daily free credits), Wan 2.2 (open-source, no watermark), Google Flow (Gemini Omni 1.2 Flash), Google NotebookLM, Google AI Studio, CapCut, ChatGPT/Gemini/Claude free tiers.
+- Budget Multi-Model Hub: Vosu AI (starts from $1 pay-as-you-go for multiple image/video/audio models without monthly plans).
+- Rayhan AI Studio Free PDF Guides (unlocked on homepage PDF Library):
+  1) Claude-style Viral Motion with Gemini (keyword: MOTION)
+  2) Offline Mobile AI with Google Gemma 4 (keyword: GEMMA4)
+  3) Photo to Cinematic Video with Google Flow + Gemini Omni 1.2 Flash (keyword: FLOW)
+  4) Free AI Avatar Videos with Google Vids (keyword: VIDS)
+  5) Free Claude Desktop with Developer Mode + Free LLM API (keyword: CLAUDE)
+- Other Categories: Chat/Scripting (ChatGPT, Claude, Gemini, DeepSeek, Perplexity, Grok), Coding (Google AI Studio, Cursor, Claude Code, Bolt.new, v0, GitHub Copilot), Design (Canva Magic, Gamma AI, Napkin AI, Framer AI, Recraft AI), Files/PDF (Julius AI, ChatPDF, Rows AI), Marketing (Jasper, AdCreative.ai, Predis.ai, ManyChat).${topicContext}`;
+}
+
+function classifyGeminiError(err: unknown): { status: number; error: string; code: string } {
+  const errorObj = err as { status?: number; message?: string };
+  const status = typeof errorObj?.status === 'number' ? errorObj.status : 500;
+  const errMsg = errorObj?.message || 'Unexpected AI service error';
+
+  if (
+    status === 401 ||
+    status === 403 ||
+    errMsg.includes('API_KEY_INVALID') ||
+    errMsg.includes('PERMISSION_DENIED')
+  ) {
+    return {
+      status: 403,
+      error:
+        'API কী যাচাই করা যায়নি। অনুগ্রহ করে Settings > Secrets প্যানেল পরীক্ষা করুন। (Invalid or unauthorized API key.)',
+      code: 'API_KEY_INVALID',
+    };
+  }
+
+  if (status === 429 || errMsg.includes('RESOURCE_EXHAUSTED')) {
+    return {
+      status: 429,
+      error:
+        'এই মুহূর্তে অনেক বেশি অনুরোধ এসেছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন। (Rate limit reached.)',
+      code: 'RATE_LIMITED',
+    };
+  }
+
+  console.error('[Rayhan AI Studio /api/chat error]:', status, errMsg);
+  return {
+    status: status >= 400 && status < 600 ? status : 500,
+    error: 'উত্তর তৈরি করতে সাময়িক সমস্যা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।',
+    code: 'UPSTREAM_ERROR',
+  };
 }
 
 async function startServer() {
@@ -109,7 +167,7 @@ async function startServer() {
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
-      service: 'ai-atlas',
+      service: 'rayhan-ai-studio',
       aiConfigured: Boolean(createGeminiClient()),
     });
   });
@@ -140,31 +198,82 @@ async function startServer() {
 
     const lang = body.language === 'en' ? 'en' : 'bn';
     const topicContext = buildTopicContextText(body.contextTopic);
-
-    const systemInstruction = `You are the built-in AI Guide for "Rayhan AI Studio (রায়হান এআই স্টুডিও)", a vibrant AI Tools Directory, Complete AI Video Generation Course, and Creator Prompt Library built by Ferdous Rayhan (ফেরদৌস রায়হান).
-
-Core guidelines:
-- Answer clearly, warmly, accurately, and in a creator- & student-friendly tone.
-- Default response language: ${lang === 'bn' ? 'Bangla (বাংলা), keeping essential AI tool names and technical terms in English alongside simple Bangla explanations' : 'Clear, accessible English'}. Match the user's language naturally.
-- Recommend the right AI tool for any task:
-  * Video Generation Pipeline: Idea/Hooks (ChatGPT) -> Deep Research (NotebookLM / Perplexity) -> Human Script (Claude AI) -> Voiceover (ElevenLabs) -> Keyframes (Google Imagen / Midjourney / FLUX) -> Video Generation (Google Flow free Omni 1.2 Flash / Veo, Higgsfield AI, Kling, Runway, Sora) -> Sound Design (Claude + ElevenLabs MCP Connector for SFX/BGM & Suno AI for BGM) -> Editing & Auto-Edit (Adobe Premiere Pro AI, CapCut AI, Gling AI, Descript, OpusClip, Submagic).
-  * Other tasks: Marketing (Jasper, AdCreative, ManyChat), Files/Spreadsheets (Julius AI, ChatPDF, Rows), Design/Slides (Canva, Gamma, Napkin), Coding (Google AI Studio, Cursor, Bolt.new, GitHub Copilot).
-- Be honest about AI limitations, copyright, and ethics.
-- Keep answers well-structured, concise (110-250 words unless asked for a full script or prompt), and actionable with copyable prompt tips.${topicContext}`;
+    const systemInstruction = buildStudioSystemInstruction(lang, topicContext);
 
     const contents = [
       ...history,
       { role: 'user' as const, parts: [{ text: message }] },
     ];
 
+    const modelConfig = {
+      systemInstruction,
+      thinkingConfig: {
+        thinkingLevel: ThinkingLevel.LOW,
+      },
+    };
+
+    // Fast SSE Streaming mode (first words appear in milliseconds)
+    if (body.stream === true) {
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.setHeader('Connection', 'keep-alive');
+      res.setHeader('X-Accel-Buffering', 'no');
+      res.flushHeaders?.();
+
+      let clientDisconnected = false;
+      res.on('close', () => {
+        if (!res.writableEnded) {
+          clientDisconnected = true;
+        }
+      });
+
+      const writeEvent = (payload: Record<string, unknown>) => {
+        if (!clientDisconnected && !res.writableEnded) {
+          res.write(`data: ${JSON.stringify(payload)}\n\n`);
+        }
+      };
+
+      try {
+        const stream = await ai.models.generateContentStream({
+          model: 'gemini-4-hydrogen',
+          contents,
+          config: modelConfig,
+        });
+
+        let hasAnyText = false;
+        for await (const chunk of stream) {
+          if (clientDisconnected) break;
+          const delta = chunk.text;
+          if (delta) {
+            hasAnyText = true;
+            writeEvent({ delta });
+          }
+        }
+
+        if (!hasAnyText && !clientDisconnected) {
+          writeEvent({
+            error: 'মডেল থেকে কোনো উত্তর পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।',
+          });
+        } else {
+          writeEvent({ done: true });
+        }
+      } catch (err: unknown) {
+        const classified = classifyGeminiError(err);
+        writeEvent({ error: classified.error, code: classified.code });
+      } finally {
+        if (!res.writableEnded) {
+          res.end();
+        }
+      }
+      return;
+    }
+
+    // Standard JSON mode fallback
     const callGemini = () =>
       ai.models.generateContent({
-        model: 'gemini-3.1-flash-lite',
+        model: 'gemini-4-hydrogen',
         contents,
-        config: {
-          systemInstruction,
-          maxOutputTokens: 600,
-        },
+        config: modelConfig,
       });
 
     try {
@@ -190,39 +299,10 @@ Core guidelines:
 
       res.json({ reply: replyText });
     } catch (err: unknown) {
-      const errorObj = err as { status?: number; message?: string };
-      const status = typeof errorObj?.status === 'number' ? errorObj.status : 500;
-      const errMsg = errorObj?.message || 'Unexpected AI service error';
-
-      if (
-        status === 401 ||
-        status === 403 ||
-        errMsg.includes('API_KEY_INVALID') ||
-        errMsg.includes('PERMISSION_DENIED')
-      ) {
-        res.status(403).json({
-          error:
-            'API কী যাচাই করা যায়নি। অনুগ্রহ করে Settings > Secrets প্যানেল পরীক্ষা করুন। (Invalid or unauthorized API key.)',
-          code: 'API_KEY_INVALID',
-        });
-        return;
-      }
-
-      if (status === 429 || errMsg.includes('RESOURCE_EXHAUSTED')) {
-        res.status(429).json({
-          error:
-            'এই মুহূর্তে অনেক বেশি অনুরোধ এসেছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন। (Rate limit reached.)',
-          code: 'RATE_LIMITED',
-        });
-        return;
-      }
-
-      console.error('[AI ATLAS /api/chat error]:', status, errMsg);
-      res.status(status >= 400 && status < 600 ? status : 500).json({
-        error:
-          'উত্তর তৈরি করতে সাময়িক সমস্যা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।',
-        code: 'UPSTREAM_ERROR',
-        upstreamStatus: status,
+      const classified = classifyGeminiError(err);
+      res.status(classified.status).json({
+        error: classified.error,
+        code: classified.code,
       });
     }
   });

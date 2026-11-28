@@ -7,6 +7,19 @@ import type { Language } from '../data/types';
 export const PUBLIC_STUDIO_URL =
   'https://ais-pre-yzfp4vkehr2mbpjhiu44y4-775482993138.asia-southeast1.run.app';
 
+function resolveLiveBaseUrl(): string {
+  if (typeof window === 'undefined') return PUBLIC_STUDIO_URL;
+  const origin = window.location.origin.replace(/\/+$/, '');
+  if (
+    origin.includes('localhost') ||
+    origin.includes('127.0.0.1') ||
+    origin.includes('ais-dev-')
+  ) {
+    return PUBLIC_STUDIO_URL;
+  }
+  return origin;
+}
+
 interface ShareQRModalProps {
   lang: Language;
   isOpen: boolean;
@@ -18,15 +31,18 @@ export function ShareQRModal({ lang, isOpen, onClose }: ShareQRModalProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
+  const liveBaseUrl = resolveLiveBaseUrl();
   const currentPath =
-    typeof window !== 'undefined' && window.location.pathname !== '/'
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '/admin'
       ? window.location.pathname
       : '';
 
   const targetUrl =
     scope === 'current' && currentPath
-      ? `${PUBLIC_STUDIO_URL}${currentPath}`
-      : PUBLIC_STUDIO_URL;
+      ? `${liveBaseUrl}${currentPath}`
+      : liveBaseUrl;
 
   useEffect(() => {
     if (!isOpen) return;

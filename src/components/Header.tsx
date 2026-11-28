@@ -7,7 +7,6 @@ import {
   Gift,
   Globe,
   LayoutGrid,
-  LogIn,
   LogOut,
   Menu,
   MessageSquare,
@@ -23,7 +22,6 @@ import { STUDIO_AI_TOOLS, STUDIO_CATEGORIES, type StudioCategoryId } from '../da
 import { FREE_TOOLS_SHOWCASE } from '../data/studioExpansionData';
 import type { Language } from '../data/types';
 import { APP_PAGES, type AppPageId, type DirectoryViewId } from '../utils/router';
-import { PWAInstallButton } from './PWAInstallButton';
 import { CategoryIcon } from './ToolLogoBadge';
 
 interface HeaderProps {
@@ -294,9 +292,9 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Utilities, Login/Admin & Primary AI Guide */}
+        {/* Zone 3: Utilities & Primary AI Guide (Login & App Install kept private / moved to Footer) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {isAdmin ? (
+          {isAdmin && (
             <button
               type="button"
               onClick={() => handleGo('library')}
@@ -306,17 +304,7 @@ export function Header({
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{lang === 'bn' ? 'স্টুডিও' : 'Studio'}</span>
             </button>
-          ) : !isSignedIn && onAdminSignIn ? (
-            <button
-              type="button"
-              disabled={authBusy}
-              onClick={onAdminSignIn}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 border border-stone-200 dark:border-white/15 hover:border-amber-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <LogIn className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span>{lang === 'bn' ? 'লগইন' : 'Login'}</span>
-            </button>
-          ) : null}
+          )}
 
           <button
             type="button"
@@ -340,8 +328,6 @@ export function Header({
               <Moon className="w-4.5 h-4.5 text-slate-700" />
             )}
           </button>
-
-          <PWAInstallButton lang={lang} variant="header" />
 
           {onOpenShareQR && (
             <button
@@ -474,7 +460,7 @@ export function Header({
               </div>
             </div>
 
-            {isAdmin ? (
+            {isAdmin && (
               <div className="pt-2.5 border-t border-stone-200 dark:border-white/10 space-y-2">
                 <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400 inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -522,40 +508,10 @@ export function Header({
                   </button>
                 )}
               </div>
-            ) : !isSignedIn && onAdminSignIn ? (
-              <button
-                type="button"
-                disabled={authBusy}
-                onClick={() => {
-                  setMobileOpen(false);
-                  onAdminSignIn();
-                }}
-                className="flex items-center gap-2 w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>{lang === 'bn' ? 'অ্যাডমিন লগইন' : 'Admin Login'}</span>
-              </button>
-            ) : isSignedIn && onSignOut ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onSignOut();
-                }}
-                className="flex items-center gap-2 w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
-              >
-                <LogOut className="w-4 h-4" />
-                <span>{lang === 'bn' ? 'লগআউট করুন' : 'Sign Out'}</span>
-              </button>
-            ) : null}
+            )}
 
-            <div className="pt-2 space-y-2">
-              <PWAInstallButton
-                lang={lang}
-                variant="drawer"
-                onAfterAction={() => setMobileOpen(false)}
-              />
-              {onOpenShareQR && (
+            {onOpenShareQR && (
+              <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -567,8 +523,8 @@ export function Header({
                   <QrCode className="w-4 h-4 shrink-0" />
                   <span>{lang === 'bn' ? 'QR কোড ও শেয়ার লিংক' : 'QR Code & Share URL'}</span>
                 </button>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="pt-3 mt-2 border-t border-stone-200 dark:border-white/10 flex items-center gap-2">
               <button

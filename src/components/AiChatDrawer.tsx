@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Send,
   Sparkles,
+  Square,
   User,
   X,
 } from 'lucide-react';
@@ -55,10 +56,12 @@ export function AiChatDrawer({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [streamingId, setStreamingId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -71,6 +74,19 @@ export function AiChatDrawer({
       setTimeout(() => inputRef.current?.focus(), 180);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  const stopStreaming = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setLoading(false);
+    setStreamingId(null);
+  };
 
   const sendMessage = async (textOverride?: string, isRetry = false) => {
     const trimmed = (textOverride ?? input).trim();
@@ -92,10 +108,34 @@ export function AiChatDrawer({
     setLastFailedPrompt(null);
     setLoading(true);
 
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const assistantId = `a-${Date.now()}`;
+    let assistantCreated = false;
+
+    const appendDelta = (delta: string) => {
+      if (!delta) return;
+      if (!assistantCreated) {
+        assistantCreated = true;
+        setStreamingId(assistantId);
+        setMessages((prev) => [
+          ...prev,
+          { id: assistantId, role: 'assistant', content: delta },
+        ]);
+      } else {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId ? { ...m, content: m.content + delta } : m
+          )
+        );
+      }
+    };
+
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           message: trimmed,
           history: priorMessages.map((m) => ({
@@ -104,12 +144,14 @@ export function AiChatDrawer({
           })),
           language: lang,
           contextTopic: contextTopic || undefined,
+          stream: true,
         }),
       });
 
-      const data = await response.json().catch(() => ({}));
+      const contentType = response.headers.get('content-type') || '';
 
       if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
         const serverError =
           typeof data?.error === 'string' && data.error.trim().length > 0
             ? data.error
@@ -121,22 +163,67 @@ export function AiChatDrawer({
         return;
       }
 
+      if (contentType.includes('text/event-stream') && response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const lines = buffer.split('\n');
+          buffer = lines.pop() ?? '';
+
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line.startsWith('data:')) continue;
+            const jsonStr = line.slice(5).trim();
+            if (!jsonStr) continue;
+            try {
+              const evt = JSON.parse(jsonStr) as {
+                delta?: string;
+                done?: boolean;
+                error?: string;
+              };
+              if (evt.delta) {
+                appendDelta(evt.delta);
+              }
+              if (evt.error) {
+                setErrorMsg(evt.error);
+                setLastFailedPrompt(trimmed);
+              }
+            } catch {
+              // Ignore malformed partial chunk
+            }
+          }
+        }
+
+        if (!assistantCreated && !errorMsg) {
+          setErrorMsg(
+            lang === 'bn'
+              ? 'উত্তর পাওয়া যায়নি। অনুগ্রহ করে প্রশ্নটি আরেকটু স্পষ্ট করে লিখুন।'
+              : 'No response generated. Please try rephrasing your question.'
+          );
+          setLastFailedPrompt(trimmed);
+        }
+        return;
+      }
+
+      // JSON fallback if stream wasn't returned
+      const data = await response.json().catch(() => ({}));
       const replyText =
         typeof data?.reply === 'string' && data.reply.trim().length > 0
           ? data.reply
           : lang === 'bn'
           ? 'উত্তর পাওয়া যায়নি। অনুগ্রহ করে প্রশ্নটি আরেকটু স্পষ্ট করে লিখুন।'
           : 'No response generated. Please try rephrasing your question.';
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `a-${Date.now()}`,
-          role: 'assistant',
-          content: replyText,
-        },
-      ]);
-    } catch {
+      appendDelta(replyText);
+    } catch (err: unknown) {
+      if ((err as { name?: string })?.name === 'AbortError') {
+        return;
+      }
       setErrorMsg(
         lang === 'bn'
           ? 'সার্ভারের সাথে সংযোগ স্থাপন করা যায়নি। ইন্টারনেট বা সার্ভার অবস্থা যাচাই করে পুনরায় চেষ্টা করুন।'
@@ -144,7 +231,9 @@ export function AiChatDrawer({
       );
       setLastFailedPrompt(trimmed);
     } finally {
+      abortRef.current = null;
       setLoading(false);
+      setStreamingId(null);
     }
   };
 
@@ -330,24 +419,34 @@ export function AiChatDrawer({
                       }`}
                     >
                       {msg.role === 'assistant'
-                        ? msg.content.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
-                            part.startsWith('**') && part.endsWith('**') ? (
-                              <strong key={idx} className="font-bold text-[#043927] dark:text-emerald-300">
-                                {part.slice(2, -2)}
-                              </strong>
-                            ) : (
-                              <span key={idx}>{part}</span>
-                            )
-                          )
+                        ? (
+                          <>
+                            {msg.content.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+                              part.startsWith('**') && part.endsWith('**') ? (
+                                <strong key={idx} className="font-bold text-[#043927] dark:text-emerald-300">
+                                  {part.slice(2, -2)}
+                                </strong>
+                              ) : (
+                                <span key={idx}>{part}</span>
+                              )
+                            )}
+                            {streamingId === msg.id && (
+                              <span
+                                aria-hidden="true"
+                                className="inline-block w-1.5 h-3.5 ml-0.5 align-middle bg-amber-500 animate-pulse rounded-xs"
+                              />
+                            )}
+                          </>
+                        )
                         : msg.content}
                     </div>
                   </motion.div>
                 ))}
 
-                {loading && (
+                {loading && !streamingId && (
                   <div className="flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-300">
                     <Loader2 className="w-4 h-4 animate-spin text-[#16A34A]" />
-                    <span>{lang === 'bn' ? 'উত্তর প্রস্তুত করা হচ্ছে...' : 'Thinking...'}</span>
+                    <span>{lang === 'bn' ? 'উত্তর আসছে...' : 'Generating fast reply...'}</span>
                   </div>
                 )}
 
@@ -392,15 +491,26 @@ export function AiChatDrawer({
                     }
                     className="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-[#0A221A] border border-emerald-900/15 dark:border-emerald-500/25 text-[#053B2C] dark:text-emerald-50 placeholder:text-emerald-900/45 focus:outline-none focus:border-[#16A34A] disabled:opacity-60"
                   />
-                  <button
-                    type="submit"
-                    data-testid="chat-send-btn"
-                    disabled={loading || !input.trim()}
-                    aria-label={lang === 'bn' ? 'পাঠান' : 'Send message'}
-                    className="p-2.5 rounded-xl bg-[#065F46] hover:bg-[#15803D] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                  >
-                    <Send className="w-4 h-4" />
-                  </button>
+                  {loading ? (
+                    <button
+                      type="button"
+                      onClick={stopStreaming}
+                      aria-label={lang === 'bn' ? 'থামান' : 'Stop generating'}
+                      className="p-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors cursor-pointer"
+                    >
+                      <Square className="w-4 h-4 fill-current" />
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      data-testid="chat-send-btn"
+                      disabled={!input.trim()}
+                      aria-label={lang === 'bn' ? 'পাঠান' : 'Send message'}
+                      className="p-2.5 rounded-xl bg-[#065F46] hover:bg-[#15803D] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    >
+                      <Send className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </form>
             </motion.div>

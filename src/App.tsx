@@ -15,7 +15,17 @@ import {
   type Timestamp,
 } from 'firebase/firestore';
 import { AnimatePresence, motion } from 'motion/react';
-import { FilePlus2, LayoutGrid, LogOut, Network, Plus, ShieldCheck } from 'lucide-react';
+import {
+  FilePlus2,
+  LayoutGrid,
+  Lock,
+  LogIn,
+  LogOut,
+  Network,
+  Plus,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { AdminPdfModal } from './components/AdminPdfModal';
 import { AdminUploadModal } from './components/AdminUploadModal';
 import { AiChatDrawer } from './components/AiChatDrawer';
@@ -112,10 +122,16 @@ function StudioAppInner() {
   const [firestorePdfGuides, setFirestorePdfGuides] = useState<LivePdfGuideItem[]>([]);
   const [showcasesLoading, setShowcasesLoading] = useState(true);
 
-  // Global Admin Studio Modals (accessible from ANY page on mobile & desktop)
+  // Global Admin Studio Modals (accessible ONLY to verified ferdousrayhanofficial@gmail.com)
   const [globalPromptModalOpen, setGlobalPromptModalOpen] = useState(false);
   const [adminPdfModalOpen, setAdminPdfModalOpen] = useState(false);
   const [editingPdfGuide, setEditingPdfGuide] = useState<LivePdfGuideItem | null>(null);
+  const [privateAdminModalOpen, setPrivateAdminModalOpen] = useState(() => {
+    const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    return path === '/admin' || params.get('admin') === '1';
+  });
+  const [adminAuthError, setAdminAuthError] = useState<string | null>(null);
 
   const isAdmin = useMemo(
     () => Boolean(user && isAdminEmail(user.email, user.emailVerified)),
@@ -148,11 +164,20 @@ function StudioAppInner() {
     readStoredList(RECENT_STORAGE_KEY)
   );
 
-  // Startup Firestore Connection Test + Auth Listener
+  // Startup Firestore Connection Test + Auth Listener (strictly rejects non-admin sessions)
   useEffect(() => {
     void testFirestoreConnection();
     const unsub = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
+      if (firebaseUser && !isAdminEmail(firebaseUser.email, firebaseUser.emailVerified)) {
+        void signOut(auth);
+        setUser(null);
+      } else {
+        setUser(firebaseUser);
+        if (firebaseUser && isAdminEmail(firebaseUser.email, firebaseUser.emailVerified)) {
+          setPrivateAdminModalOpen(false);
+          setAdminAuthError(null);
+        }
+      }
       setAuthReady(true);
     });
     return () => unsub();
@@ -422,14 +447,25 @@ function StudioAppInner() {
 
   const handleAdminSignIn = useCallback(async () => {
     setAuthBusy(true);
+    setAdminAuthError(null);
     try {
-      await signInWithPopup(auth, googleProvider);
+      const cred = await signInWithPopup(auth, googleProvider);
+      if (!isAdminEmail(cred.user.email, cred.user.emailVerified)) {
+        await signOut(auth);
+        setAdminAuthError(
+          lang === 'bn'
+            ? 'দুঃখিত, শুধুমাত্র নির্মাতা (ferdousrayhanofficial@gmail.com) অ্যাডমিন হিসেবে লগইন করতে পারবেন।'
+            : 'Access denied. Only the verified owner (ferdousrayhanofficial@gmail.com) can sign in.'
+        );
+        return;
+      }
+      setPrivateAdminModalOpen(false);
     } catch (err) {
       console.error('Admin sign-in cancelled or failed:', err);
     } finally {
       setAuthBusy(false);
     }
-  }, []);
+  }, [lang]);
 
   const handleSignOut = useCallback(async () => {
     try {
@@ -813,6 +849,11 @@ function StudioAppInner() {
         onOpenChat={() => setChatOpen(true)}
         onOpenShareQR={() => setShareQrOpen(true)}
         showAboutBanner={activePage === 'home'}
+        isAdmin={isAdmin}
+        onOpenPrivateAdmin={() => {
+          setAdminAuthError(null);
+          setPrivateAdminModalOpen(true);
+        }}
       />
 
       {/* Flagship AI Tool Full Course Slide-Over Modal */}
@@ -900,6 +941,72 @@ function StudioAppInner() {
             }}
           />
         </>
+      )}
+
+      {/* Private Owner-Only Admin Sign-In Gate (/admin, ?admin=1, or discreet footer lock) */}
+      {privateAdminModalOpen && !isAdmin && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Creator Admin Login"
+          onClick={() => setPrivateAdminModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-3xl bg-white dark:bg-[#0D1216] border border-stone-200 dark:border-white/15 p-6 shadow-2xl space-y-4 text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                  <Lock className="w-5 h-5" />
+                </span>
+                <div>
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">
+                    {lang === 'bn' ? 'অ্যাডমিন স্টুডিও অ্যাক্সেস' : 'Creator Studio Access'}
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {lang === 'bn'
+                      ? 'শুধুমাত্র নির্মাতার অনুমোদিত Gmail-এর জন্য'
+                      : 'Restricted to verified studio owner only'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPrivateAdminModalOpen(false)}
+                aria-label="Close"
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-stone-100 dark:hover:bg-white/10 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {adminAuthError && (
+              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-500/35 text-xs font-semibold text-rose-700 dark:text-rose-200 leading-relaxed">
+                {adminAuthError}
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={authBusy}
+              onClick={handleAdminSignIn}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>
+                {authBusy
+                  ? lang === 'bn'
+                    ? 'যাচাই হচ্ছে...'
+                    : 'Verifying...'
+                  : lang === 'bn'
+                  ? 'Google দিয়ে অ্যাডমিন লগইন'
+                  : 'Sign in with Owner Google'}
+              </span>
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Website QR Code & Direct Share URL Modal */}

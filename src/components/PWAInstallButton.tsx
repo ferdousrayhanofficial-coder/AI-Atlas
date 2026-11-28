@@ -4,23 +4,37 @@ import { Check, Copy, Download, Share, Smartphone, X } from 'lucide-react';
 import type { Language } from '../data/types';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
-const PUBLIC_APP_URL =
+const FALLBACK_PUBLIC_APP_URL =
   'https://ais-pre-yzfp4vkehr2mbpjhiu44y4-775482993138.asia-southeast1.run.app';
+
+function resolvePublicAppUrl(): string {
+  if (typeof window === 'undefined') return FALLBACK_PUBLIC_APP_URL;
+  const origin = window.location.origin.replace(/\/+$/, '');
+  if (
+    origin.includes('localhost') ||
+    origin.includes('127.0.0.1') ||
+    origin.includes('ais-dev-')
+  ) {
+    return FALLBACK_PUBLIC_APP_URL;
+  }
+  return origin;
+}
 
 interface PWAInstallButtonProps {
   lang: Language;
-  variant?: 'header' | 'drawer';
+  variant?: 'header' | 'drawer' | 'footer';
   onAfterAction?: () => void;
 }
 
 export function PWAInstallButton({
   lang,
-  variant = 'header',
+  variant = 'footer',
   onAfterAction,
 }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [guideOpen, setGuideOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const PUBLIC_APP_URL = resolvePublicAppUrl();
 
   useEffect(() => {
     if (!guideOpen) return;
@@ -69,6 +83,17 @@ export function PWAInstallButton({
           className="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl text-sm font-extrabold bg-teal-700 hover:bg-teal-600 text-white shadow-sm transition-colors cursor-pointer"
         >
           <Download className="w-4 h-4 shrink-0" />
+          <span>
+            {lang === 'bn' ? 'ফোনে অ্যাপ ইনস্টল করুন' : 'Install App on Phone'}
+          </span>
+        </button>
+      ) : variant === 'footer' ? (
+        <button
+          type="button"
+          onClick={handleClick}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-teal-700/25 hover:bg-teal-700/40 text-teal-300 border border-teal-500/35 transition-colors cursor-pointer"
+        >
+          <Download className="w-3.5 h-3.5 shrink-0" />
           <span>
             {lang === 'bn' ? 'ফোনে অ্যাপ ইনস্টল করুন' : 'Install App on Phone'}
           </span>

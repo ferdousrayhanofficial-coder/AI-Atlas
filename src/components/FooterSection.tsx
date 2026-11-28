@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Award, Bot, Compass, Mail, QrCode, ShieldCheck, X } from 'lucide-react';
+import { Award, Bot, Compass, Lock, Mail, QrCode, ShieldCheck, X } from 'lucide-react';
 import type { Language } from '../data/types';
 import type { AppPageId } from '../utils/router';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterSectionProps {
   lang: Language;
@@ -10,6 +11,8 @@ interface FooterSectionProps {
   onOpenChat: () => void;
   onOpenShareQR?: () => void;
   showAboutBanner?: boolean;
+  isAdmin?: boolean;
+  onOpenPrivateAdmin?: () => void;
 }
 
 type InfoModalType = 'privacy' | 'terms' | 'contact' | null;
@@ -20,6 +23,8 @@ export function FooterSection({
   onOpenChat,
   onOpenShareQR,
   showAboutBanner = false,
+  isAdmin = false,
+  onOpenPrivateAdmin,
 }: FooterSectionProps) {
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
 
@@ -137,6 +142,9 @@ export function FooterSection({
                   ? 'AI টুলস ডিরেক্টরি, স্টেপ-বাই-স্টেপ PDF গাইড সিরিজ এবং প্রম্পট লাইব্রেরি।'
                   : 'AI Tools Directory, Step-by-Step PDF Guide Series & Prompt Library.'}
               </p>
+              <div className="pt-2">
+                <PWAInstallButton lang={lang} variant="footer" />
+              </div>
             </div>
 
             <div>
@@ -275,9 +283,22 @@ export function FooterSection({
               © {new Date().getFullYear()} Rayhan AI Studio.{' '}
               {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}
             </p>
-            <p className="font-bold text-amber-400">
-              {lang === 'bn' ? 'নির্মাতা: ফেরদৌস রায়হান' : 'Created by Ferdous Rayhan'}
-            </p>
+            <div className="flex items-center gap-2">
+              <p className="font-bold text-amber-400">
+                {lang === 'bn' ? 'নির্মাতা: ফেরদৌস রায়হান' : 'Created by Ferdous Rayhan'}
+              </p>
+              {onOpenPrivateAdmin && !isAdmin && (
+                <button
+                  type="button"
+                  onClick={onOpenPrivateAdmin}
+                  aria-label="Creator Studio Access"
+                  title="Creator Access"
+                  className="p-1 rounded-md text-slate-600 hover:text-amber-400/80 transition-colors cursor-pointer"
+                >
+                  <Lock className="w-3 h-3" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </footer>

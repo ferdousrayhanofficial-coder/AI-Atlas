@@ -270,67 +270,32 @@ export function PromptLibraryPage({
               </p>
             </div>
 
-            {/* Admin Studio Controls */}
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              {!user ? (
+            {/* Admin Studio Controls (Visible ONLY to verified owner) */}
+            {isAdmin && (
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                 <button
                   type="button"
-                  disabled={authBusy}
-                  onClick={onAdminSignIn}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-xs transition-colors cursor-pointer"
+                  onClick={() => {
+                    setEditingItem(null);
+                    setUploadModalOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md cursor-pointer"
                 >
-                  <LogIn className="w-4 h-4" />
+                  <Plus className="w-4 h-4" />
                   <span>
-                    {authBusy
-                      ? lang === 'bn'
-                        ? 'সাইন-ইন হচ্ছে...'
-                        : 'Signing in...'
-                      : lang === 'bn'
-                      ? 'অ্যাডমিন লগইন'
-                      : 'Admin Login'}
+                    {lang === 'bn' ? 'নতুন প্রম্পট ব্লুপ্রিন্ট আপলোড' : 'Upload Prompt Blueprint'}
                   </span>
                 </button>
-              ) : isAdmin ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingItem(null);
-                      setUploadModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" />
-                    <span>
-                      {lang === 'bn' ? 'নতুন প্রম্পট ব্লুপ্রিন্ট আপলোড' : 'Upload Prompt Blueprint'}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onSignOut}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0D1216] border border-white/15 text-xs font-bold text-slate-200 hover:border-amber-400/50 cursor-pointer"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>{lang === 'bn' ? 'লগআউট' : 'Sign Out'}</span>
-                  </button>
-                </>
-              ) : (
-                <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-950/60 border border-amber-500/40 text-xs text-amber-200">
-                  <span>
-                    {lang === 'bn'
-                      ? 'আপলোড কেবল অনুমোদিত অ্যাডমিন অ্যাকাউন্টের জন্য।'
-                      : 'Uploads are restricted to the verified admin account.'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onSignOut}
-                    className="font-extrabold underline cursor-pointer shrink-0"
-                  >
-                    {lang === 'bn' ? 'লগআউট' : 'Sign out'}
-                  </button>
-                </div>
-              )}
-            </div>
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0D1216] border border-white/15 text-xs font-bold text-slate-200 hover:border-amber-400/50 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>{lang === 'bn' ? 'লগআউট' : 'Sign Out'}</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {isAdmin && (
