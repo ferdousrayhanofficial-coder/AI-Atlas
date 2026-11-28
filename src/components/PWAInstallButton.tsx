@@ -4,8 +4,7 @@ import { Check, Copy, Download, Share, Smartphone, X } from 'lucide-react';
 import type { Language } from '../data/types';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
-const FALLBACK_PUBLIC_APP_URL =
-  'https://ais-pre-yzfp4vkehr2mbpjhiu44y4-775482993138.asia-southeast1.run.app';
+const FALLBACK_PUBLIC_APP_URL = 'https://rayhan-ai-studio.vercel.app';
 
 function resolvePublicAppUrl(): string {
   if (typeof window === 'undefined') return FALLBACK_PUBLIC_APP_URL;

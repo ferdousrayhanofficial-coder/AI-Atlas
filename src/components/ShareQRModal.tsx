@@ -4,8 +4,7 @@ import QRCode from 'qrcode';
 import { Check, Copy, Download, QrCode, Share2, X } from 'lucide-react';
 import type { Language } from '../data/types';
 
-export const PUBLIC_STUDIO_URL =
-  'https://ais-pre-yzfp4vkehr2mbpjhiu44y4-775482993138.asia-southeast1.run.app';
+export const PUBLIC_STUDIO_URL = 'https://rayhan-ai-studio.vercel.app';
 
 function resolveLiveBaseUrl(): string {
   if (typeof window === 'undefined') return PUBLIC_STUDIO_URL;

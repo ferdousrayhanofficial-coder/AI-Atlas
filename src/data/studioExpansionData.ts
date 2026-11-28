@@ -641,8 +641,7 @@ export const PDF_GUIDES: PdfGuideItem[] = [
   },
 ];
 
-export const PDF_SHARE_BASE_URL =
-  'https://ais-pre-yzfp4vkehr2mbpjhiu44y4-775482993138.asia-southeast1.run.app';
+export const PDF_SHARE_BASE_URL = 'https://rayhan-ai-studio.vercel.app';
 
 export function parsePdfDeepLinkSlug(search: string): PdfGuideSlug | null {
   try {
